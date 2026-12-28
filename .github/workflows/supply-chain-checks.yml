@@ -1,0 +1,31 @@
+name: Supply-chain checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "gradle/wrapper/**"
+      - "tools/verify_release.py"
+      - "tools/tests/test_verify_release.py"
+      - ".github/workflows/supply-chain-checks.yml"
+      - ".github/workflows/verify-published-release.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lightweight-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # This validates the wrapper executable against Gradle's published hashes.
+      # No Gradle distribution, native engines or application build are needed.
+      - uses: gradle/actions/wrapper-validation@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+
+      - name: Test release verifier
+        run: PYTHONPATH=tools python3 -m unittest discover -s tools/tests -p test_verify_release.py -v

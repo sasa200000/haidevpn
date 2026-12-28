@@ -1,0 +1,65 @@
+name: Something is broken · گزارش مشکل
+description: A server that does not connect, a crash, or anything that does not do what it says
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Carbon! Search existing issues first. For security vulnerabilities, use the [private report](https://github.com/sinamp00/Carbon/security/advisories/new).
+        Public issues can be read by anyone. Never paste passwords, keys, tokens, subscription URLs, private servers, IP addresses or personal identifiers.
+        برای گزارش آسیب‌پذیری از لینک خصوصی بالا استفاده کنید. در گزارش عمومی اطلاعات ورود، توکن، لینک اشتراک، سرور خصوصی، نشانی IP و اطلاعات شخصی نگذارید.
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened, and what did you expect? · چه شد و باید چه می‌شد؟"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce · مراحل تکرار مشکل"
+      description: "List the shortest steps. Does it occur every time? · کوتاه‌ترین مراحل و دفعات وقوع مشکل را بنویسید."
+      placeholder: |
+        1. Open…
+        2. Choose…
+        3. Observe…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Carbon version · نسخهٔ کربن"
+      placeholder: "4.2.1"
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: "Phone and Android version · گوشی و نسخهٔ اندروید"
+      placeholder: "Galaxy A51, Android 13"
+    validations:
+      required: true
+  - type: input
+    id: network
+    attributes:
+      label: "Operator and network · اپراتور و نوع اینترنت"
+      placeholder: "Irancell 5G · ایرانسل"
+  - type: input
+    id: server
+    attributes:
+      label: "Connection option or protocol · روش اتصال یا پروتکل"
+      description: "Name the built-in option or protocol, not your personal server address. · نام روش را بنویسید، نه نشانی سرور خصوصی."
+      placeholder: "Turbo · توربو"
+  - type: textarea
+    id: log
+    attributes:
+      label: "Log · گزارش برنامه"
+      description: "Optional; from Settings. Remove credentials, private servers, IPs, subscription URLs and identifying details first. · اختیاری؛ قبل از ارسال اطلاعات خصوصی را حذف کنید."
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Before posting · پیش از ارسال"
+      options:
+        - label: "I removed sensitive information from this public report. · اطلاعات حساس را از گزارش عمومی حذف کرده‌ام."
+          required: true

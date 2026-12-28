@@ -1,0 +1,12 @@
+{
+  "active": true,
+  "id": "2026-12-24-carbon-4-2",
+  "level": "info",
+  "title_fa": "کربن ۴.۲ منتشر شد",
+  "message_fa": "ده چهرهٔ مختلف با ایکس‌پی و دنیای بلوکی، ورود به موزیلا با حساب گوگل، وصل شدن بدون هیچ حسابی، ۴۸ لوگوی تازه و چهار ویجت. روی همین نسخه نصب می‌شود.",
+  "title_en": "Carbon 4.2 is out",
+  "message_en": "Ten looks, among them XP and a world of blocks, Mozilla sign-in with Google, connecting without any account, 48 new icons and four widgets. It installs over this version.",
+  "action_label_fa": "دانلود کربن ۴.۲",
+  "action_label_en": "Get Carbon 4.2",
+  "action_url": "https://github.com/sinamp00/Carbon/releases/latest"
+}

@@ -1,0 +1,1 @@
+El tamaño del APK se redujo unos 10 MB sin eliminar funciones. Incluye los diez temas, 48 iconos, widgets y mejoras de conexión de Carbon 4.2.

@@ -1,0 +1,1063 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Given only by the person's own pairing, to switch wireless debugging on for a moment when sharing starts. -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+
+    <application
+        android:name=".CarbonApp"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="true"
+        android:banner="@drawable/tv_banner"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/Theme.Carbon">
+        <!-- Samsung's live notifications and Now Bar (One UI 7 and later). -->
+        <meta-data android:name="com.samsung.android.support.ongoing_activity" android:value="true" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Carbon"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <intent-filter android:label="@string/vault_import">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.zsx" />
+                <data android:pathPattern=".*\\..*\\.zsx" />
+                <data android:pathPattern=".*\\..*\\..*\\.zsx" />
+            </intent-filter>
+            <intent-filter android:label="@string/vault_import">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+
+            <intent-filter android:label="@string/deeplink_open_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="carbon" />
+                <data android:scheme="zedsecure" />
+                <data android:scheme="v2rayng" />
+                <data android:scheme="hiddify" />
+                <data android:scheme="sing-box" />
+                <data android:scheme="clash" />
+                <data android:scheme="clashmeta" />
+                <data android:scheme="v2raytun" />
+                <data android:scheme="streisand" />
+                <data android:scheme="happ" />
+                <data android:scheme="vless" />
+                <data android:scheme="vmess" />
+                <data android:scheme="trojan" />
+                <data android:scheme="ss" />
+                <data android:scheme="hysteria" />
+                <data android:scheme="hysteria2" />
+                <data android:scheme="hy2" />
+                <data android:scheme="wireguard" />
+                <data android:scheme="wg" />
+                <data android:scheme="awg" />
+                <data android:scheme="socks" />
+                <data android:scheme="socks5" />
+                <data android:scheme="snispoof" />
+            </intent-filter>
+        </activity>
+
+        <!-- The icon keeps the name it had in 4.0.0: launchers drop an icon from the home screen when its name goes away. -->
+        <activity-alias
+            android:name="dev.cluvex.zedsecure.MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <receiver
+            android:name=".core.IconRefresh"
+            android:enabled="false"
+            android:exported="false" />
+
+        <!-- Optional icons, by tools/app_icons.py. -->
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.gold"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_gold"
+            android:roundIcon="@drawable/appicon_gold"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.lava"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_lava"
+            android:roundIcon="@drawable/appicon_lava"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.ice"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_ice"
+            android:roundIcon="@drawable/appicon_ice"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.lightning"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_lightning"
+            android:roundIcon="@drawable/appicon_lightning"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.fiber"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_fiber"
+            android:roundIcon="@drawable/appicon_fiber"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.fur"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_fur"
+            android:roundIcon="@drawable/appicon_fur"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.balloon"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_balloon"
+            android:roundIcon="@drawable/appicon_balloon"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.donut"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_donut"
+            android:roundIcon="@drawable/appicon_donut"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.honey"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_honey"
+            android:roundIcon="@drawable/appicon_honey"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.water"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_water"
+            android:roundIcon="@drawable/appicon_water"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.amethyst"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_amethyst"
+            android:roundIcon="@drawable/appicon_amethyst"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.wool"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_wool"
+            android:roundIcon="@drawable/appicon_wool"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.bananacat"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_bananacat"
+            android:roundIcon="@drawable/appicon_bananacat"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.hamster"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_hamster"
+            android:roundIcon="@drawable/appicon_hamster"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.goose"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_goose"
+            android:roundIcon="@drawable/appicon_goose"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.toastcat"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_toastcat"
+            android:roundIcon="@drawable/appicon_toastcat"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.bonk"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_bonk"
+            android:roundIcon="@drawable/appicon_bonk"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.penguin"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_penguin"
+            android:roundIcon="@drawable/appicon_penguin"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.shark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_shark"
+            android:roundIcon="@drawable/appicon_shark"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.sideeye"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_sideeye"
+            android:roundIcon="@drawable/appicon_sideeye"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.lasercat"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_lasercat"
+            android:roundIcon="@drawable/appicon_lasercat"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.goat"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_goat"
+            android:roundIcon="@drawable/appicon_goat"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.hippo"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_hippo"
+            android:roundIcon="@drawable/appicon_hippo"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.moai"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_moai"
+            android:roundIcon="@drawable/appicon_moai"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.skeleton"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_skeleton"
+            android:roundIcon="@drawable/appicon_skeleton"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.unicycle"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_unicycle"
+            android:roundIcon="@drawable/appicon_unicycle"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.melting"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_melting"
+            android:roundIcon="@drawable/appicon_melting"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.brain"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_brain"
+            android:roundIcon="@drawable/appicon_brain"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.raccoon"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_raccoon"
+            android:roundIcon="@drawable/appicon_raccoon"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.seal"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_seal"
+            android:roundIcon="@drawable/appicon_seal"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.blaugrana"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_blaugrana"
+            android:roundIcon="@drawable/appicon_blaugrana"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.royal"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_royal"
+            android:roundIcon="@drawable/appicon_royal"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.reds"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_reds"
+            android:roundIcon="@drawable/appicon_reds"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.blues"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_blues"
+            android:roundIcon="@drawable/appicon_blues"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.trophy"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_trophy"
+            android:roundIcon="@drawable/appicon_trophy"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.leather"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_leather"
+            android:roundIcon="@drawable/appicon_leather"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.vice"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_vice"
+            android:roundIcon="@drawable/appicon_vice"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.drift"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_drift"
+            android:roundIcon="@drawable/appicon_drift"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.flamingo"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_flamingo"
+            android:roundIcon="@drawable/appicon_flamingo"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.cash"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_cash"
+            android:roundIcon="@drawable/appicon_cash"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.gator"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_gator"
+            android:roundIcon="@drawable/appicon_gator"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.palmneon"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_palmneon"
+            android:roundIcon="@drawable/appicon_palmneon"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.pistachio"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_pistachio"
+            android:roundIcon="@drawable/appicon_pistachio"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.matcha"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_matcha"
+            android:roundIcon="@drawable/appicon_matcha"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.racer"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_racer"
+            android:roundIcon="@drawable/appicon_racer"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.coquette"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_coquette"
+            android:roundIcon="@drawable/appicon_coquette"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.butterfly"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_butterfly"
+            android:roundIcon="@drawable/appicon_butterfly"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.cyber"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_cyber"
+            android:roundIcon="@drawable/appicon_cyber"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.black"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_black"
+            android:roundIcon="@drawable/appicon_black"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.white"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_white"
+            android:roundIcon="@drawable/appicon_white"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.calculator"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_calculator"
+            android:roundIcon="@drawable/appicon_calculator"
+            android:label="@string/appicon_calculator"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.notes"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_notes"
+            android:roundIcon="@drawable/appicon_notes"
+            android:label="@string/appicon_notes"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.clock"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_clock"
+            android:roundIcon="@drawable/appicon_clock"
+            android:label="@string/appicon_clock"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.weather"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_weather"
+            android:roundIcon="@drawable/appicon_weather"
+            android:label="@string/appicon_weather"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.music"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_music"
+            android:roundIcon="@drawable/appicon_music"
+            android:label="@string/appicon_music"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.carbonvpn.app.icon.book"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/appicon_book"
+            android:roundIcon="@drawable/appicon_book"
+            android:label="@string/appicon_book"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <!-- End of the optional icons. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <service
+            android:name=".core.CarbonVpnService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="vpn" />
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name="com.carbonvpn.core.vpn.ShareSetup$CodeReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".core.Ikev2StopReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".core.Ikev2EventReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.net.action.VPN_MANAGER_EVENT" />
+                <category android:name="android.net.category.EVENT_IKE_ERROR" />
+                <category android:name="android.net.category.EVENT_NETWORK_ERROR" />
+                <category android:name="android.net.category.EVENT_DEACTIVATED_BY_USER" />
+                <category android:name="android.net.category.EVENT_ALWAYS_ON_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".core.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".core.SubscriptionUpdateJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <receiver
+            android:name=".core.CarbonWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.carbonvpn.app.widget.TOGGLE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_carbon" />
+        </receiver>
+
+        <receiver
+            android:name=".core.CarbonMapWidget"
+            android:exported="false"
+            android:label="@string/widget_map_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_carbon_map" />
+        </receiver>
+
+        <receiver
+            android:name=".core.CarbonFlagWidget"
+            android:exported="false"
+            android:label="@string/widget_flag_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_carbon_flag" />
+        </receiver>
+
+        <receiver
+            android:name=".core.CarbonGraphWidget"
+            android:exported="false"
+            android:label="@string/widget_graph_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_carbon_graph" />
+        </receiver>
+
+        <receiver
+            android:name=".core.CarbonServersWidget"
+            android:exported="false"
+            android:label="@string/widget_servers_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_carbon_servers" />
+        </receiver>
+
+        <receiver
+            android:name=".core.CarbonWidgetToggleProvider"
+            android:exported="false"
+            android:label="@string/widget_toggle_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_carbon_toggle" />
+        </receiver>
+
+        <service
+            android:name=".core.CarbonTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_carbon"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
+        <activity
+            android:name="com.carbonvpn.app.foxy.FoxySignInActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".qr.QrScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Carbon" />
+    </application>
+
+</manifest>

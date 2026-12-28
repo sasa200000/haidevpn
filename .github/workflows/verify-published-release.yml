@@ -1,0 +1,53 @@
+name: Verify published Android releases
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Published release tag (blank verifies the latest release)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # For release events use the current trusted verification script, not the
+      # possibly older source tag of the release being checked.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event_name == 'release' && github.event.repository.default_branch || github.sha }}
+          persist-credentials: false
+
+      - name: Fetch published APKs and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release view --repo "$GH_REPO" --json tagName --jq .tagName)
+          fi
+          # Never treat a tag as an option or shell expression.
+          [[ "$TAG" =~ ^v[0-9][0-9A-Za-z.+_-]*$ ]]
+          test "$(gh release view "$TAG" --repo "$GH_REPO" --json isDraft --jq .isDraft)" = false
+          mkdir published
+          gh release download "$TAG" --repo "$GH_REPO" --dir published \
+            --pattern '*.apk' --pattern 'SHA256SUMS*.txt'
+
+      - name: Verify release hashes, APK signatures and signer
+        env:
+          LC_ALL: C
+        run: |
+          set -euo pipefail
+          signer=$(find "${ANDROID_HOME:?Android SDK is unavailable}/build-tools" \
+            -maxdepth 2 -name apksigner -type f | sort -V | tail -1)
+          test -x "$signer"
+          python3 tools/verify_release.py published --apksigner "$signer"

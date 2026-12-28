@@ -1,0 +1,33 @@
+Carbon VPN 媒体资料包
+https://sinamp00.github.io/Carbon/zh/press/
+
+简短介绍
+Carbon 是面向 Android 7 及更高版本的免费开源 VPN 客户端，针对网络受限环境而设计，整合多种内置连接方式、自定义服务器导入和 VPN 共享功能。
+
+完整介绍
+Carbon 将多种连接方式整合到一个 Android 客户端中，提供自动选择、WireGuard、MASQUE 以及基于 Lantern 和 Psiphon 的内置选项，支持导入自定义配置和服务器（包括 Xray 和 sing-box）、按应用路由，以及通过热点或 USB 共享连接。应用无广告及付费订阅。大多数内置方式无需账号；Mozilla 选项需要免费的 Firefox 账号。
+
+基本信息
+产品: Carbon VPN
+平台: Android 7 或更高版本
+许可证: AGPL-3.0
+价格: 免费，无广告及付费订阅
+账号: 大多数内置方式无需账号；Mozilla 需要免费的 Firefox 账号
+维护者: sinamp00
+
+准确介绍时的注意事项
+没有一种连接方式能保证在所有网络中有效。直连模式不一定隐藏原始 IP，隐私取决于所选模式与服务提供者。Carbon 是 VPN 客户端，不保证匿名，也不是单一专属 VPN 服务。
+
+维护者、许可证及致谢
+Carbon 4 是 CluvexStudio 的 ZedSecure v3.3.0 的修改版本，由 sinamp00 维护，以 AGPL-3.0 许可证发布。其他组件保留各自的许可证；NOTICE 文件列出了上游项目和连接引擎。
+ZedSecure: https://github.com/CluvexStudio/ZedSecure
+AGPL-3.0: https://github.com/sinamp00/Carbon/blob/main/LICENSE
+
+官方链接
+官方网站: https://sinamp00.github.io/Carbon/zh/
+最新版本与校验值: https://github.com/sinamp00/Carbon/releases/latest
+源代码: https://github.com/sinamp00/Carbon
+Telegram 频道: https://t.me/Carbon_git
+问题反馈: https://github.com/sinamp00/Carbon/issues
+隐私信息: https://sinamp00.github.io/Carbon/zh/privacy/
+第三方声明与致谢: https://github.com/sinamp00/Carbon/blob/main/NOTICE

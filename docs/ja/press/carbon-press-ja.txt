@@ -1,0 +1,33 @@
+Carbon VPN メディアキット
+https://sinamp00.github.io/Carbon/ja/press/
+
+短い紹介文
+Carbon は Android 7 以降向けの無料・オープンソース VPN クライアントです。制限のあるネットワーク向けに、複数の内蔵接続方式、独自サーバーのインポート、VPN 共有を提供します。
+
+詳しい紹介文
+Carbon は複数の接続方式を一つの Android クライアントに集約します。自動選択、WireGuard、MASQUE、Lantern や Psiphon を利用する内蔵オプション、独自の設定やサーバーのインポート（Xray、sing-box など）、アプリ別ルーティング、テザリングや USB による接続共有に対応しています。広告や有料サブスクリプションはありません。内蔵方式の多くはアカウント不要ですが、Mozilla の方式は無料の Firefox アカウントが必要です。
+
+基本情報
+製品名: Carbon VPN
+対応環境: Android 7 以降
+ライセンス: AGPL-3.0
+価格: 無料、広告・有料サブスクリプションなし
+アカウント: 内蔵方式の多くは不要。Mozilla では無料の Firefox アカウントが必要
+メンテナー: sinamp00
+
+正確な紹介のための注意点
+すべてのネットワークで利用できる接続方式は保証されません。直接接続する方式では元の IP が隠れるとは限らず、プライバシーは方式と提供元によって異なります。Carbon は VPN クライアントであり、匿名性の保証や単一の専用 VPN サービスではありません。
+
+メンテナー・ライセンス・クレジット
+Carbon 4 は CluvexStudio の ZedSecure v3.3.0 を改変したもので、sinamp00 がメンテナンスし、AGPL-3.0 で提供しています。他のコンポーネントにはそれぞれのライセンスが適用されます。NOTICE ファイルに元のプロジェクトや接続エンジンのクレジットが記載されています。
+ZedSecure: https://github.com/CluvexStudio/ZedSecure
+AGPL-3.0: https://github.com/sinamp00/Carbon/blob/main/LICENSE
+
+公式リンク
+公式サイト: https://sinamp00.github.io/Carbon/ja/
+最新リリースとチェックサム: https://github.com/sinamp00/Carbon/releases/latest
+ソースコード: https://github.com/sinamp00/Carbon
+Telegram チャンネル: https://t.me/Carbon_git
+不具合報告: https://github.com/sinamp00/Carbon/issues
+プライバシー情報: https://sinamp00.github.io/Carbon/ja/privacy/
+第三者のライセンスとクレジット: https://github.com/sinamp00/Carbon/blob/main/NOTICE

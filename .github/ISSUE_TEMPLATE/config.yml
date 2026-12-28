@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea · سؤال یا پیشنهاد
+    url: https://github.com/sinamp00/Carbon/discussions
+    about: Ask, suggest, or say what works on your operator
+  - name: Report a security vulnerability · گزارش خصوصی آسیب‌پذیری
+    url: https://github.com/sinamp00/Carbon/security/advisories/new
+    about: Do not disclose vulnerabilities or secrets in a public issue
+  - name: Telegram channel · کانال تلگرام
+    url: https://t.me/Carbon_git
+    about: News and new versions

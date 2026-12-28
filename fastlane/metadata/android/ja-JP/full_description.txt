@@ -1,0 +1,16 @@
+Carbon VPN はネットワーク制限のある環境向けの無料オープンソース Android クライアントです。内蔵の接続方式、自分のサーバーのインポート、VPN 共有をまとめています。広告や有料契約なし。多くの内蔵方式はアカウント不要ですが、Mozilla には無料の Firefox アカウントが必要です。
+
+主な機能
+• 自動選択と Cloudflare MASQUE、WireGuard、Lantern、Psiphon などの複数の接続方式。
+• 信頼できるサブスクリプション、QR コード、Xray、sing-box、OpenVPN、WireGuard、AmneziaWG、OpenConnect、SSH の対応構成をインポート。
+• アプリごとの経路制御、速度測定、トンネル内 Ping、ウィジェット、接続情報。
+• Wi-Fi ホットスポットや USB による VPN 共有。root なしの初期設定は端末と Android バージョンにより異なります。
+• 10 種類のテーマと 48 種類のアイコン。
+
+Android 7 以降に対応。接続可能かどうかはネットワークや提供者によって異なります。直接接続では元の IP が変わらない場合があり、VPN は匿名性を保証しません。外部サービスには独自の方針があります。アプリ内の対応言語はリリースにより異なります。
+
+Carbon は CluvexStudio の ZedSecure を改変したバージョンで、sinamp00 が AGPL-3.0 の下で維持しています。他のコンポーネントはそれぞれのライセンスに従います。
+
+公式サイト：https://sinamp00.github.io/Carbon/ja/
+プライバシー：https://sinamp00.github.io/Carbon/ja/privacy/
+ソースコード：https://github.com/sinamp00/Carbon

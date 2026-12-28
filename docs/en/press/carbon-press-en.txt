@@ -1,0 +1,33 @@
+Carbon VPN press kit
+https://sinamp00.github.io/Carbon/en/press/
+
+Short description
+Carbon is a free, open-source VPN client for Android 7 and later, designed for restricted networks. It combines built-in connection methods, custom server imports and VPN sharing.
+
+Full description
+Carbon combines several ways to connect in one Android client. It offers automatic selection, built-in connection methods such as WireGuard, MASQUE and options using Lantern and Psiphon, imports of your own configurations and servers (including Xray and sing-box), per-app routing and hotspot or USB connection sharing. There are no ads or paid subscriptions. Most built-in methods require no account; Mozilla options require a free Firefox account.
+
+At a glance
+Product: Carbon VPN
+Platform: Android 7 or later
+License: AGPL-3.0
+Price: Free; no ads or paid subscription
+Account: Most built-in options require no account; Mozilla requires a free Firefox account
+Maintainer: sinamp00
+
+Notes for accurate coverage
+No connection method works everywhere. Direct modes do not necessarily hide your original IP, and privacy depends on your chosen mode and provider. Carbon is a VPN client, not a guarantee of anonymity or a single dedicated VPN service.
+
+Maintainer, license and credits
+Carbon 4 is a modified version of ZedSecure v3.3.0 by CluvexStudio, maintained by sinamp00 and distributed under AGPL-3.0. Other components retain their own licenses; the NOTICE file credits the upstream projects and connection engines.
+ZedSecure: https://github.com/CluvexStudio/ZedSecure
+AGPL-3.0: https://github.com/sinamp00/Carbon/blob/main/LICENSE
+
+Official links
+Official website: https://sinamp00.github.io/Carbon/en/
+Latest releases and checksums: https://github.com/sinamp00/Carbon/releases/latest
+Source code: https://github.com/sinamp00/Carbon
+Telegram channel: https://t.me/Carbon_git
+Issue tracker: https://github.com/sinamp00/Carbon/issues
+Privacy information: https://sinamp00.github.io/Carbon/en/privacy/
+Third-party notices and credits: https://github.com/sinamp00/Carbon/blob/main/NOTICE

@@ -1,0 +1,16 @@
+Carbon VPN is a free, open-source Android client for restricted networks. It combines built-in connection options, custom server imports and VPN sharing in one app. There are no ads or paid subscriptions; most built-in options require no account. Mozilla connections require a free Firefox account.
+
+Features
+• Automatic selection and several connection methods, including Cloudflare MASQUE, WireGuard, Lantern and Psiphon.
+• Import trusted subscriptions, QR codes and compatible Xray, sing-box, OpenVPN, WireGuard, AmneziaWG, OpenConnect and SSH configurations.
+• Per-app routing, speed tests and in-tunnel latency measurements, widgets and live connection information.
+• Share VPN over hotspot or USB; rootless setup depends on Android version and device.
+• Ten interface themes and 48 alternative icons.
+
+Android 7 or later. Availability depends on network and provider; direct modes may leave your original IP unchanged. A VPN does not guarantee anonymity. External services have their own policies.
+
+Carbon is a modified version of ZedSecure by CluvexStudio, maintained by sinamp00 and licensed under AGPL-3.0. Other components retain their own licenses.
+
+Official website: https://sinamp00.github.io/Carbon/en/
+Privacy: https://sinamp00.github.io/Carbon/en/privacy/
+Source: https://github.com/sinamp00/Carbon

@@ -1,0 +1,14 @@
+name = "carbon-download-history"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[kv_namespaces]]
+binding = "STATS_KV"
+id = "6b3b2e62ea2e41f89a13fd953ef57676"

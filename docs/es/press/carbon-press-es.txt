@@ -1,0 +1,33 @@
+Kit de prensa de Carbon VPN
+https://sinamp00.github.io/Carbon/es/press/
+
+Descripción breve
+Carbon es un cliente VPN gratuito y de código abierto para Android 7 o posterior, pensado para redes restringidas. Combina métodos de conexión integrados, importación de servidores propios y uso compartido de VPN.
+
+Descripción completa
+Carbon reúne varios métodos de conexión en un único cliente para Android. Ofrece selección automática, métodos integrados como WireGuard, MASQUE y opciones basadas en Lantern y Psiphon, importación de configuraciones y servidores propios (incluidos Xray y sing-box), enrutamiento por aplicación y conexión compartida mediante punto de acceso o USB. No tiene publicidad ni suscripciones de pago. La mayoría de los métodos integrados no requiere cuenta; las opciones de Mozilla requieren una cuenta gratuita de Firefox.
+
+Datos básicos
+Producto: Carbon VPN
+Plataforma: Android 7 o posterior
+Licencia: AGPL-3.0
+Precio: Gratis; sin anuncios ni suscripciones de pago
+Cuenta: La mayoría de los métodos integrados no requiere cuenta; Mozilla requiere una cuenta gratuita de Firefox
+Desarrollador: sinamp00
+
+Notas para una cobertura precisa
+Ningún método de conexión funciona en todas las redes. Los modos directos no ocultan necesariamente tu IP original, y la privacidad depende del modo y proveedor elegidos. Carbon es un cliente VPN, no una garantía de anonimato ni un servicio VPN propio.
+
+Desarrollador, licencia y créditos
+Carbon 4 es una versión modificada de ZedSecure v3.3.0 de CluvexStudio, mantenida por sinamp00 y distribuida bajo AGPL-3.0. Los demás componentes conservan sus licencias; el archivo NOTICE identifica los proyectos y motores de conexión de origen.
+ZedSecure: https://github.com/CluvexStudio/ZedSecure
+AGPL-3.0: https://github.com/sinamp00/Carbon/blob/main/LICENSE
+
+Enlaces oficiales
+Sitio web oficial: https://sinamp00.github.io/Carbon/es/
+Últimas versiones y sumas de verificación: https://github.com/sinamp00/Carbon/releases/latest
+Código fuente: https://github.com/sinamp00/Carbon
+Canal de Telegram: https://t.me/Carbon_git
+Informar de un problema: https://github.com/sinamp00/Carbon/issues
+Información de privacidad: https://sinamp00.github.io/Carbon/es/privacy/
+Avisos y créditos de terceros: https://github.com/sinamp00/Carbon/blob/main/NOTICE

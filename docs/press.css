@@ -1,0 +1,35 @@
+/* Press resources share the website's Noir palette. */
+.press-layout { max-width: 1000px; }
+.press-hero { display: grid; grid-template-columns: minmax(0,1fr) clamp(112px,20vw,196px); gap: 30px; align-items: center; padding: 18px 0 12px; }
+.press-kicker { color: var(--text2); font-size: 13px; font-weight: 600; }
+.press-icon { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 22%; box-shadow: 0 14px 40px rgba(0,0,0,.4); }
+.press-hero .article-actions { margin-bottom: 0; }
+.press-facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 18px 0 0; gap: 10px; }
+.press-facts > div, .press-copy { padding: 16px 18px; border: 1px solid var(--line); background: var(--raised); border-radius: 16px; }
+.press-facts dt { color: var(--text2); font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.press-facts dd { font-size: 16px; overflow-wrap: anywhere; }
+.press-copy { margin: 14px 0; }
+.press-copy h3 { font-size: 15px; margin-bottom: 8px; }
+.press-copy p { color: var(--text); user-select: text; }
+.press-layout .btn { text-decoration: none; }
+.press-intro { margin: 12px 0 20px; }
+.press-media { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.press-file { display: flex; flex-direction: column; padding: 0; overflow: hidden; min-width: 0; }
+.press-preview { position: relative; overflow: hidden; background: var(--raised2); border-bottom: 1px solid var(--line); }
+.press-preview.wide { aspect-ratio: 16/10; }
+.press-preview.portrait { aspect-ratio: 4/5; }
+.press-preview img { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: contain; }
+.press-file-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.press-file-body h3 { font-size: 16px; margin: 0; }
+.press-file-body a { color: var(--text2); font-size: 14px; }
+.press-demo { margin-top: 20px; }
+.press-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding-inline-start: 20px; }
+.press-links li { overflow-wrap: anywhere; }
+@media (max-width: 580px) {
+  .press-hero { grid-template-columns: 1fr; gap: 16px; }
+  .press-hero .press-icon { width: 92px; grid-row: 1; }
+  .press-facts, .press-media, .press-links { grid-template-columns: 1fr; }
+  .press-preview.portrait { aspect-ratio: 1/1; }
+  .press-preview.portrait { max-height: 420px; }
+  .press-layout .btn { padding-inline: 16px; text-align: center; }
+}

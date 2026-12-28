@@ -1,0 +1,8 @@
+{
+  "id": "com.carbonvpn.app",
+  "url": "https://github.com/sinamp00/Carbon",
+  "author": "sinamp00",
+  "name": "Carbon",
+  "preferredApkIndex": 0,
+  "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"autoApkFilterByArch\":true,\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"about\":\"Free, open-source anti-censorship VPN for Android.\"}"
+}
