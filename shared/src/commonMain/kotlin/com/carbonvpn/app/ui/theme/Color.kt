@@ -2,9 +2,11 @@ package com.carbonvpn.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val BrandIris = Color(0xFF5646D6)
-val BrandTeal = Color(0xFF00897E)
-val BrandRose = Color(0xFFC4326B)
+// haidevpn brand palette — tuned to the neon rainbow shield logo.
+// Primary is a vivid violet (logo's purple arc); secondary teal; tertiary rose.
+val BrandIris = Color(0xFF7A5CFF)
+val BrandTeal = Color(0xFF00C7BE)
+val BrandRose = Color(0xFFFF2D55)
 
 val ZedLime = Color(0xFFC7F24E)
 val ZedOnLime = Color(0xFF1A2200)
