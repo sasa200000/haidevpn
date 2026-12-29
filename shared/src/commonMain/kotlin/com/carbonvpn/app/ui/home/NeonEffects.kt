@@ -32,19 +32,15 @@ internal val NeonRainbow = listOf(
     Color(0xFFAF52DE), Color(0xFFFF2D55),
 )
 
-/**
- * A bright, always-on neon ring that cycles rainbow every second.
- * Wraps a connect button. Very visible: thick stroked ring + rotating bright arc.
- */
 @Composable
 fun BoxScope.NeonGlow(
     active: Boolean,
-    glowWidth: Dp = 4.dp,
+    glowWidth: Dp = 6.dp,
 ) {
     val transition = rememberInfiniteTransition(label = "neon")
     val spin by transition.animateFloat(
         initialValue = 0f, targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(durationMillis = 1600, easing = LinearEasing), RepeatMode.Restart),
+        animationSpec = infiniteRepeatable(tween(durationMillis = 2400, easing = LinearEasing), RepeatMode.Restart),
         label = "neon-spin",
     )
     val phase by transition.animateFloat(
@@ -52,32 +48,25 @@ fun BoxScope.NeonGlow(
         animationSpec = infiniteRepeatable(tween(durationMillis = 1000, easing = LinearEasing), RepeatMode.Restart),
         label = "neon-phase",
     )
-    val glowColor = if (active) {
-        NeonRainbow[((phase * NeonRainbow.size).toInt()).coerceIn(0, NeonRainbow.lastIndex)]
-    } else {
-        NeonIdle
-    }
+    val glowColor = if (active) NeonRainbow[((phase * NeonRainbow.size).toInt()).coerceIn(0, NeonRainbow.lastIndex)]
+    else NeonIdle
     Canvas(Modifier.fillMaxSize().padding(-glowWidth)) {
         val stroke = Stroke(width = glowWidth.toPx(), cap = StrokeCap.Round)
         val r = (size.minDimension - stroke.width) / 2f
-        // rotating full-color arc (the "light-play" that is clearly visible)
-        drawArc(
-            brush = Brush.sweepGradient(NeonRainbow),
-            startAngle = spin,
-            sweepAngle = 360f,
-            useCenter = false,
+        drawOval(
+            brush = Brush.sweepGradient(listOf(glowColor.copy(alpha = 0.7f), glowColor.copy(alpha = 0.7f))),
             topLeft = Offset(center.x - r, center.y - r),
             size = Size(r * 2, r * 2),
             style = stroke,
         )
-        // bright leading dot
-        val rad = spin * PI.toFloat() / 180f
-        val px = center.x + r * cos(rad)
-        val py = center.y + r * sin(rad)
-        drawCircle(
-            color = glowColor,
-            radius = glowWidth.toPx() * 2.2f,
-            center = Offset(px, py),
+        drawArc(
+            brush = Brush.sweepGradient(listOf(glowColor, glowColor.copy(alpha = 0.35f))),
+            startAngle = spin,
+            sweepAngle = 70f,
+            useCenter = false,
+            topLeft = Offset(center.x - r, center.y - r),
+            size = Size(r * 2, r * 2),
+            style = Stroke(width = glowWidth.toPx() * 1.4f, cap = StrokeCap.Round),
         )
     }
 }
@@ -146,7 +135,7 @@ fun NeonBorder(
     active: Boolean,
     modifier: Modifier = Modifier,
     cornerRadius: Dp = 24.dp,
-    strokeWidth: Dp = 3.dp,
+    strokeWidth: Dp = 2.dp,
 ) {
     val transition = rememberInfiniteTransition(label = "neon-border")
     val phase by transition.animateFloat(
@@ -160,18 +149,20 @@ fun NeonBorder(
         val r = cornerRadius.toPx()
         val w = size.width
         val h = size.height
+        // faint base ring
         drawRoundRect(
-            brush = Brush.sweepGradient(listOf(glowColor, glowColor.copy(alpha = 0.2f))),
+            brush = Brush.linearGradient(listOf(glowColor.copy(alpha = 0.25f), glowColor.copy(alpha = 0.25f))),
             topLeft = Offset.Zero,
             size = Size(w, h),
             cornerRadius = androidx.compose.ui.geometry.CornerRadius(r),
             style = Stroke(width = strokeWidth.toPx()),
         )
+        // rotating bright corner arc
         val t = (phase * 6.2831853f)
         val px = w / 2f + (w / 2f - r) * cos(t)
         val py = h / 2f + (h / 2f - r) * sin(t)
         drawCircle(
-            color = glowColor,
+            brush = Brush.radialGradient(listOf(glowColor, glowColor.copy(alpha = 0f)), center = Offset(px, py), radius = strokeWidth.toPx() * 3),
             radius = strokeWidth.toPx() * 2f,
             center = Offset(px, py),
         )
