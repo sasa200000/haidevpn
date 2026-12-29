@@ -35,7 +35,7 @@ internal val NeonRainbow = listOf(
 @Composable
 fun BoxScope.NeonGlow(
     active: Boolean,
-    glowWidth: Dp = 6.dp,
+    glowWidth: Dp = 3.dp,
 ) {
     val transition = rememberInfiniteTransition(label = "neon")
     val spin by transition.animateFloat(
@@ -54,13 +54,13 @@ fun BoxScope.NeonGlow(
         val stroke = Stroke(width = glowWidth.toPx(), cap = StrokeCap.Round)
         val r = (size.minDimension - stroke.width) / 2f
         drawOval(
-            brush = Brush.sweepGradient(listOf(glowColor.copy(alpha = 0.7f), glowColor.copy(alpha = 0.7f))),
+            brush = Brush.sweepGradient(listOf(glowColor.copy(alpha = 0.35f), glowColor.copy(alpha = 0.35f))),
             topLeft = Offset(center.x - r, center.y - r),
             size = Size(r * 2, r * 2),
             style = stroke,
         )
         drawArc(
-            brush = Brush.sweepGradient(listOf(glowColor, glowColor.copy(alpha = 0.35f))),
+            brush = Brush.sweepGradient(listOf(glowColor, glowColor.copy(alpha = 0.1f))),
             startAngle = spin,
             sweepAngle = 70f,
             useCenter = false,
