@@ -62,6 +62,36 @@ pick() {
   cp "$src" "$to"
 }
 
+# Carbon's own engines (libaether.so, liblantern.so, libxray.so) have no release
+# of their own: upstream Carbon packs them into its per-ABI APKs. Take them from
+# there, checksum-verified against the release's SHA256SUMS.txt, so the built-in
+# engines exist in every APK this repo produces.
+carbon_engines() {
+  local jni=$1 abi lib apk repo tag dir base want
+  read -r repo tag < <(awk '$1 == "carbon" { print $2, $3 }' "$ROOT/tools/cores.txt")
+  [ -n "${tag:-}" ] || { echo "carbon is not in tools/cores.txt" >&2; exit 1; }
+  dir="$CACHE/$repo/$tag"
+  base="https://github.com/$repo/releases/download/$tag"
+  mkdir -p "$dir"
+  [ -s "$dir/SHA256SUMS.txt" ] || curl -fsSL --retry 3 -o "$dir/SHA256SUMS.txt" "$base/SHA256SUMS.txt"
+  for abi in arm64-v8a armeabi-v7a x86_64; do
+    # Upstream names its APKs after the version in the tag; the engines are
+    # optional per ABI (Lantern is arm64-only), so a missing member is not fatal.
+    apk="carbon-${tag#v}-$abi-release.apk"
+    want=$(awk -v a="$apk" '$2 == a || $2 == "*" a { print $1 }' "$dir/SHA256SUMS.txt")
+    [ -n "$want" ] || { echo "$apk is not in $repo $tag" >&2; exit 1; }
+    if [ ! -s "$dir/$apk" ] || [ "$(digest "$dir/$apk")" != "$want" ]; then
+      curl -fsSL --retry 3 -o "$dir/$apk" "$base/$apk"
+      [ "$(digest "$dir/$apk")" = "$want" ] || { echo "$apk from $repo $tag does not match its checksum" >&2; exit 1; }
+    fi
+    mkdir -p "$jni/$abi"
+    for lib in libaether.so liblantern.so libxray.so; do
+      unzip -l "$dir/$apk" "lib/$abi/$lib" >/dev/null 2>&1 || continue
+      unzip -q -o -j "$dir/$apk" "lib/$abi/$lib" -d "$jni/$abi"
+    done
+  done
+}
+
 case "$TARGET" in
   android)
     jni="$ROOT/app/src/main/jniLibs"
@@ -75,6 +105,7 @@ case "$TARGET" in
     done
     unpack "$(fetch zeptun zeptun-android-jniLibs.zip)" "$CACHE/zeptun-android"
     cp -r "$CACHE/zeptun-android/jniLibs/." "$jni/"
+    carbon_engines "$jni"
     find "$jni" -name '*.so' -exec chmod +x {} +
     mkdir -p "$ROOT/app/geo"
     for dat in geoip.dat geosite.dat; do

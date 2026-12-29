@@ -50,10 +50,18 @@ jobs:
           cp "$src" "dist/Carbon-$V.aab"
           unzip -l "dist/Carbon-$V.aab" | awk '/base\/lib\//{print $4}' | sort > libs.txt
           for abi in arm64-v8a armeabi-v7a x86 x86_64; do
-            for lib in libgojni libtor libobfs4proxy libconjure libsnowflake libsnispoof libhev-socks5-tunnel libopenconnect libzeptun libzeptun-jni; do
-              grep -qx "base/lib/$abi/$lib.so" libs.txt || { echo "::error::$abi/$lib.so is not in the bundle"; exit 1; }
+            for lib in libgojni libtor libobfs4proxy libsnowflake libconjure libsnispoof libhev-socks5-tunnel libopenconnect libzeptun libzeptun-jni; do
+              grep -qx "base/lib/$abi/$lib.so" libs.txt || { echo "::error::$abi/$lib.so is not in the bundle" >&2; exit 1; }
             done
           done
+          # Carbon's own engines: without them every built-in server fails to
+          # connect. Lantern is arm64-only, upstream ships no x86 APK.
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            for lib in libaether libxray; do
+              grep -qx "base/lib/$abi/$lib.so" libs.txt || { echo "::error::$abi/$lib.so is not in the bundle; the built-in engines cannot connect" >&2; exit 1; }
+            done
+          done
+          grep -qx "base/lib/arm64-v8a/liblantern.so" libs.txt || { echo "::error::arm64-v8a/liblantern.so is not in the bundle; Lantern cannot connect" >&2; exit 1; }
           echo "$(wc -l < libs.txt) native libraries in the bundle"
           "$JAVA_HOME/bin/jarsigner" -verify "dist/Carbon-$V.aab" | tail -1
           ( cd dist && sha256sum Carbon-*.aab > SHA256SUMS-aab.txt )

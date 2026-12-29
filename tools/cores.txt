@@ -9,3 +9,8 @@ openconnect  CluvexStudio/ZedSecure-Cores   openconnect-r4
 zedscan      CluvexStudio/ZedSecure-Cores   zedscan-r2
 geo          FDeghy/Iran-v2ray-rules        202612281337
 zeptun       Noisemux/zeptun                v1.1.3
+# Carbon's own engines (Aether, Lantern Radiance, Xray) are not published as
+# separate cores: upstream ships them only inside its release APKs. get-cores.sh
+# android pulls them out of the APK named here, so every build path (local,
+# debug, release, bundle) gets them instead of one workflow's hand-rolled step.
+carbon       sinamp00/Carbon                v4.2.1
