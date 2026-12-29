@@ -44,12 +44,16 @@ jobs:
             done
             # Carbon's own engines: without them every built-in server fails to
             # connect, so a build that lost them is an error, not a warning.
-            for lib in libaether libxray; do
-              [ -f "app/src/main/jniLibs/$abi/$lib.so" ] || { echo "::error::$abi/$lib.so is missing; the built-in engines cannot connect"; exit 1; }
-            done
-            # Lantern is built for 64-bit ARM only; the app hides it elsewhere.
-            if [ "$abi" = arm64-v8a ]; then
-              [ -f "app/src/main/jniLibs/$abi/liblantern.so" ] || { echo "::error::$abi/liblantern.so is missing; Lantern cannot connect"; exit 1; }
+            # Upstream ships no x86 engine APK and the ABI splits never emit an
+            # x86 output, so x86 is the one ABI without them by design.
+            if [ "$abi" != x86 ]; then
+              for lib in libaether libxray; do
+                [ -f "app/src/main/jniLibs/$abi/$lib.so" ] || { echo "::error::$abi/$lib.so is missing; the built-in engines cannot connect"; exit 1; }
+              done
+              # Lantern is built for 64-bit ARM only; the app hides it elsewhere.
+              if [ "$abi" = arm64-v8a ]; then
+                [ -f "app/src/main/jniLibs/$abi/liblantern.so" ] || { echo "::error::$abi/liblantern.so is missing; Lantern cannot connect"; exit 1; }
+              fi
             fi
             for lib in libhev-socks5-tunnel libopenconnect libzeptun-jni; do
               so="app/src/main/jniLibs/$abi/$lib.so"
