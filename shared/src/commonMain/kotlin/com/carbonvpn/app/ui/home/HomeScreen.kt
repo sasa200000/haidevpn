@@ -801,6 +801,8 @@ private fun Hero(
         },
     )
 
+    Box(Modifier.size(size * 1.14f), contentAlignment = Alignment.Center) {
+        NeonGlow(active = state.isActive)
     MorphingBlob(
         progress = morph,
         brush = brush,
@@ -866,6 +868,7 @@ private fun Hero(
                 )
             }
         }
+    }
     }
 }
 
