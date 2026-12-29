@@ -75,7 +75,7 @@ fun BoxScope.NeonGlow(
         val px = center.x + r * cos(rad)
         val py = center.y + r * sin(rad)
         drawCircle(
-            brush = Brush.radialGradient(listOf(glowColor, glowColor.copy(alpha = 0f)), center = Offset(px, py), radius = glowWidth.toPx() * 3),
+            color = glowColor,
             radius = glowWidth.toPx() * 2.2f,
             center = Offset(px, py),
         )
@@ -161,7 +161,7 @@ fun NeonBorder(
         val w = size.width
         val h = size.height
         drawRoundRect(
-            brush = Brush.sweepGradient(NeonRainbow, center = Offset(w / 2, h / 2)),
+            brush = Brush.sweepGradient(listOf(glowColor, glowColor.copy(alpha = 0.2f))),
             topLeft = Offset.Zero,
             size = Size(w, h),
             cornerRadius = androidx.compose.ui.geometry.CornerRadius(r),
@@ -171,7 +171,7 @@ fun NeonBorder(
         val px = w / 2f + (w / 2f - r) * cos(t)
         val py = h / 2f + (h / 2f - r) * sin(t)
         drawCircle(
-            brush = Brush.radialGradient(listOf(glowColor, glowColor.copy(alpha = 0f)), center = Offset(px, py), radius = strokeWidth.toPx() * 3),
+            color = glowColor,
             radius = strokeWidth.toPx() * 2f,
             center = Offset(px, py),
         )
