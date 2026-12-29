@@ -126,8 +126,6 @@ internal fun CarbonDashboard(
         BoxWithConstraints(Modifier.fillMaxWidth().tourTarget(TourTargets.CORE)) {
             val door = (maxWidth * 0.5f).coerceIn(120.dp, 200.dp)
             Box(Modifier.fillMaxWidth()) {
-                // haidevpn: neon light-play around the hero card
-                if (neon) NeonBorder(active = live, style = neonStyle, cornerRadius = 44.dp, strokeWidth = 2.dp)
                 Column(
                     Modifier.fillMaxWidth().heightIn(min = door + 150.dp)
                         .clip(RoundedCornerShape(44.dp)).background(card)
@@ -155,6 +153,8 @@ internal fun CarbonDashboard(
                     }
                     if (hint != null) Text(hint, fontSize = 15.sp, color = sub, textAlign = TextAlign.Center)
                 }
+                // haidevpn: neon light-play around the hero card, drawn over the edge.
+                if (neon) NeonBorder(active = live, style = neonStyle, cornerRadius = 44.dp, strokeWidth = 2.dp)
             }
         }
         Spacer(Modifier.height(4.dp))

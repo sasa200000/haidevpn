@@ -155,7 +155,9 @@ fun CarbonHome(
             val crest = min(maxWidth.value - 24f, maxHeight.value - 56f).coerceIn(160f, 320f).dp
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 // haidevpn: neon light-play around the connect crest
-                Box(Modifier.tourTarget(TourTargets.CORE)) {
+                // The glow ring must sit OUTSIDE the crest (1.14x, as on the Hero
+                // button), otherwise the solid crest fully covers it.
+                Box(Modifier.size(crest * 1.14f).tourTarget(TourTargets.CORE), contentAlignment = Alignment.Center) {
                     if (neon) NeonGlow(active = connected, style = neonStyle)
                     CarbonCrest(crest, accent, state, onToggleConnection)
                 }
@@ -184,9 +186,10 @@ fun CarbonHome(
                 modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onBrowseConfigs).padding(4.dp))
         }
         Box(Modifier.tourTarget(TourTargets.CONFIG_CARD)) {
-            // haidevpn: neon light-play around the server/protocol card
-            if (neon) NeonBorder(active = connected, style = neonStyle)
+            // haidevpn: neon light-play around the server/protocol card.
+            // Drawn AFTER the card so the ring paints over its edge, not under it.
             ServerCard(active, if (connected) pingMs else null, labels, onBrowseConfigs)
+            if (neon) NeonBorder(active = connected, style = neonStyle)
         }
         Spacer(Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth().tourTarget(TourTargets.TRAFFIC), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -375,14 +378,8 @@ private fun TrafficCard(label: String, bytes: Long, down: Boolean, modifier: Mod
     val content = if (down) CarbonColors.onDownCard else CarbonColors.onUpCard
     val shape = if (down) RoundedCornerShape(30.dp, 30.dp, 30.dp, 10.dp) else RoundedCornerShape(30.dp, 10.dp, 30.dp, 30.dp)
     val (value, unit) = formatBytes(bytes).let { it.substringBefore(' ') to it.substringAfter(' ') }
-    Box(modifier.clip(shape).background(container).padding(14.dp)) {
-        // haidevpn: neon light-play around the traffic cards
-        if (neon) {
-            Box(Modifier.matchParentSize().padding(2.dp)) {
-                NeonBorder(active = true, style = neonStyle, cornerRadius = 24.dp, strokeWidth = 1.5.dp)
-            }
-        }
-        Column {
+    Box(modifier.clip(shape).background(container)) {
+        Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(24.dp).clip(RoundedCornerShape(8.dp)).background(content.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center) {
@@ -399,6 +396,8 @@ private fun TrafficCard(label: String, bytes: Long, down: Boolean, modifier: Mod
                     color = content.copy(alpha = 0.82f), modifier = Modifier.padding(bottom = 6.dp))
             }
         }
+        // haidevpn: neon light-play around the traffic cards, drawn over the edge.
+        if (neon) NeonBorder(active = true, style = neonStyle, cornerRadius = 24.dp, strokeWidth = 1.5.dp)
     }
 }
 

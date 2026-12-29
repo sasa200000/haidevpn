@@ -141,14 +141,14 @@ internal fun CarbonStyledHome(
             return@Column
         }
         Box(Modifier.tourTarget(TourTargets.CORE).fillMaxWidth()) {
-            // haidevpn: neon light-play around the connect card
-            if (neon) NeonBorder(active = live, style = neonStyle, cornerRadius = 36.dp, strokeWidth = 2.dp)
             when (style) {
                 CarbonHomeStyle.Modern -> ModernCard(ui.state, active, labels, onToggleConnection)
                 CarbonHomeStyle.Slider -> SliderCard(ui.state, labels, more, onToggleConnection)
                 CarbonHomeStyle.Centered -> CenteredCard(ui.state, active, labels, onToggleConnection)
                 else -> DockCard(ui, labels, more, onToggleConnection)
             }
+            // haidevpn: neon light-play around the connect card, drawn over the edge.
+            if (neon) NeonBorder(active = live, style = neonStyle, cornerRadius = 36.dp, strokeWidth = 2.dp)
         }
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -371,8 +371,6 @@ private fun EasyHome(
     val ink = if (live) c.onStage else c.ink
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Box(Modifier.fillMaxWidth().tourTarget(TourTargets.CORE)) {
-            // haidevpn: neon light-play around the easy panel
-            if (neon) NeonBorder(active = live, style = neonStyle, cornerRadius = 32.dp, strokeWidth = 2.dp)
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(32.dp)).background(panel).padding(20.dp)) {
             Text(statusOf(ui.state, labels), fontSize = 30.sp, fontWeight = FontWeight.Bold, color = ink)
             Spacer(Modifier.height(16.dp))
@@ -388,6 +386,8 @@ private fun EasyHome(
                     fontSize = 22.sp, fontWeight = FontWeight.Bold, color = c.onLime, maxLines = 1)
             }
             }
+            // haidevpn: neon light-play around the easy panel, drawn over the edge.
+            if (neon) NeonBorder(active = live, style = neonStyle, cornerRadius = 32.dp, strokeWidth = 2.dp)
         }
         Row(
             Modifier.fillMaxWidth().tourTarget(TourTargets.CONFIG_CARD).clip(RoundedCornerShape(26.dp)).background(c.surface2).clickable(onClick = onServers).padding(18.dp),

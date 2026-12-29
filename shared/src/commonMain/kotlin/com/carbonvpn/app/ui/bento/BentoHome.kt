@@ -263,9 +263,8 @@ internal fun BentoHome(
                     .widthIn(max = 640.dp)
                     .align(Alignment.CenterHorizontally)
                     .padding(start = BentoMetrics.gutter, end = BentoMetrics.gutter, top = 6.dp, bottom = 14.dp),
+                contentAlignment = Alignment.Center,
             ) {
-                // haidevpn: neon light-play around the connect control
-                if (neon) NeonGlow(active = live, style = neonStyle)
                 BentoConnectControl(
                     state = ui.state,
                     onToggle = onToggleConnection,
@@ -274,6 +273,8 @@ internal fun BentoHome(
                     serverName = active?.name,
                     modifier = Modifier.tourTarget(TourTargets.CORE),
                 )
+                // haidevpn: neon light-play around the connect control, drawn over it.
+                if (neon) NeonGlow(active = live, style = neonStyle)
             }
         }
     }
