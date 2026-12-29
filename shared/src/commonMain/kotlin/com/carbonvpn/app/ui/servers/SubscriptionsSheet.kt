@@ -201,26 +201,47 @@ fun SubscriptionsPanel(
 
     // haidevpn: countries mirrored from github.com/0xRadikal/Free-v2ray-Configs/tree/main/Countries
     val countries = listOf(
-        "Albania" to "🇦🇱", "Argentina" to "🇦🇷", "Armenia" to "🇦🇲", "Australia" to "🇦🇺",
-        "Austria" to "🇦🇹", "Bahrain" to "🇧🇭", "Belarus" to "🇧🇾", "Belgium" to "🇧🇪",
-        "Brazil" to "🇧🇷", "Bulgaria" to "🇧🇬", "Cambodia" to "🇰🇭", "Canada" to "🇨🇦",
-        "China" to "🇨🇳", "Colombia" to "🇨🇴", "Croatia" to "🇭🇷", "Czechia" to "🇨🇿",
-        "Denmark" to "🇩🇰", "Egypt" to "🇪🇬", "Estonia" to "🇪🇪", "Finland" to "🇫🇮",
-        "France" to "🇫🇷", "Germany" to "🇩🇪", "Greece" to "🇬🇷", "Hong_Kong" to "🇭🇰",
-        "Hungary" to "🇭🇺", "Iceland" to "🇮🇸", "India" to "🇮🇳", "Indonesia" to "🇮🇩",
-        "Ireland" to "🇮🇪", "Israel" to "🇮🇱", "Italy" to "🇮🇹", "Japan" to "🇯🇵",
-        "Kazakhstan" to "🇰🇿", "Latvia" to "🇱🇻", "Libya" to "🇱🇾", "Lithuania" to "🇱🇹",
-        "Luxembourg" to "🇱🇺", "Malaysia" to "🇲🇾", "Mexico" to "🇲🇽", "Moldova" to "🇲🇩",
-        "Montenegro" to "🇲🇪", "Myanmar" to "🇲🇲", "Nepal" to "🇳🇵", "New_Zealand" to "🇳🇿",
-        "Nigeria" to "🇳🇬", "North_Macedonia" to "🇲🇰", "Norway" to "🇳🇴", "Oman" to "🇴🇲",
-        "Peru" to "🇵🇪", "Philippines" to "🇵🇭", "Poland" to "🇵🇱", "Portugal" to "🇵🇹",
-        "Puerto_Rico" to "🇵🇷", "Romania" to "🇷🇴", "Russia" to "🇷🇺", "Serbia" to "🇷🇸",
-        "Singapore" to "🇸🇬", "Slovakia" to "🇸🇰", "Slovenia" to "🇸🇮", "South_Africa" to "🇿🇦",
-        "South_Korea" to "🇰🇷", "Spain" to "🇪🇸", "Sri_Lanka" to "🇱🇰", "Sweden" to "🇸🇪",
-        "Switzerland" to "🇨🇭", "Taiwan" to "🇹🇼", "Tajikistan" to "🇹🇯", "Thailand" to "🇹🇭",
-        "The_Netherlands" to "🇳🇱", "Turkey" to "🇹🇷", "Turkmenistan" to "🇹🇲", "U_S_Virgin_Islands" to "🇻🇮",
-        "Ukraine" to "🇺🇦", "United_Arab_Emirates" to "🇦🇪", "United_Kingdom" to "🇬🇧",
-        "United_States" to "🇺🇸", "Vietnam" to "🇻🇳",
+        // Verified from inside Iran — the only ones proven to answer on Iranian lines.
+        "🇮🇷  Iran-ready (verified)" to "iran/configs_base64.txt",
+        "Albania" to "Countries/Albania.txt", "Argentina" to "Countries/Argentina.txt",
+        "Armenia" to "Countries/Armenia.txt", "Australia" to "Countries/Australia.txt",
+        "Austria" to "Countries/Austria.txt", "Bahrain" to "Countries/Bahrain.txt",
+        "Belarus" to "Countries/Belarus.txt", "Belgium" to "Countries/Belgium.txt",
+        "Brazil" to "Countries/Brazil.txt", "Bulgaria" to "Countries/Bulgaria.txt",
+        "Cambodia" to "Countries/Cambodia.txt", "Canada" to "Countries/Canada.txt",
+        "China" to "Countries/China.txt", "Colombia" to "Countries/Colombia.txt",
+        "Croatia" to "Countries/Croatia.txt", "Czechia" to "Countries/Czechia.txt",
+        "Denmark" to "Countries/Denmark.txt", "Egypt" to "Countries/Egypt.txt",
+        "Estonia" to "Countries/Estonia.txt", "Finland" to "Countries/Finland.txt",
+        "France" to "Countries/France.txt", "Germany" to "Countries/Germany.txt",
+        "Greece" to "Countries/Greece.txt", "Hong_Kong" to "Countries/Hong_Kong.txt",
+        "Hungary" to "Countries/Hungary.txt", "Iceland" to "Countries/Iceland.txt",
+        "India" to "Countries/India.txt", "Indonesia" to "Countries/Indonesia.txt",
+        "Ireland" to "Countries/Ireland.txt", "Israel" to "Countries/Israel.txt",
+        "Italy" to "Countries/Italy.txt", "Japan" to "Countries/Japan.txt",
+        "Kazakhstan" to "Countries/Kazakhstan.txt", "Latvia" to "Countries/Latvia.txt",
+        "Libya" to "Countries/Libya.txt", "Lithuania" to "Countries/Lithuania.txt",
+        "Luxembourg" to "Countries/Luxembourg.txt", "Malaysia" to "Countries/Malaysia.txt",
+        "Mexico" to "Countries/Mexico.txt", "Moldova" to "Countries/Moldova.txt",
+        "Montenegro" to "Countries/Montenegro.txt", "Myanmar" to "Countries/Myanmar.txt",
+        "Nepal" to "Countries/Nepal.txt", "New_Zealand" to "Countries/New_Zealand.txt",
+        "Nigeria" to "Countries/Nigeria.txt", "North_Macedonia" to "Countries/North_Macedonia.txt",
+        "Norway" to "Countries/Norway.txt", "Oman" to "Countries/Oman.txt",
+        "Peru" to "Countries/Peru.txt", "Philippines" to "Countries/Philippines.txt",
+        "Poland" to "Countries/Poland.txt", "Portugal" to "Countries/Portugal.txt",
+        "Puerto_Rico" to "Countries/Puerto_Rico.txt", "Romania" to "Countries/Romania.txt",
+        "Russia" to "Countries/Russia.txt", "Serbia" to "Countries/Serbia.txt",
+        "Singapore" to "Countries/Singapore.txt", "Slovakia" to "Countries/Slovakia.txt",
+        "Slovenia" to "Countries/Slovenia.txt", "South_Africa" to "Countries/South_Africa.txt",
+        "South_Korea" to "Countries/South_Korea.txt", "Spain" to "Countries/Spain.txt",
+        "Sri_Lanka" to "Countries/Sri_Lanka.txt", "Sweden" to "Countries/Sweden.txt",
+        "Switzerland" to "Countries/Switzerland.txt", "Taiwan" to "Countries/Taiwan.txt",
+        "Tajikistan" to "Countries/Tajikistan.txt", "Thailand" to "Countries/Thailand.txt",
+        "The_Netherlands" to "Countries/The_Netherlands.txt", "Turkey" to "Countries/Turkey.txt",
+        "Turkmenistan" to "Countries/Turkmenistan.txt", "U_S_Virgin_Islands" to "Countries/U_S_Virgin_Islands.txt",
+        "Ukraine" to "Countries/Ukraine.txt", "United_Arab_Emirates" to "Countries/United_Arab_Emirates.txt",
+        "United_Kingdom" to "Countries/United_Kingdom.txt",
+        "United_States" to "Countries/United_States.txt", "Vietnam" to "Countries/Vietnam.txt",
     )
 
     countryPicker?.let { show ->
@@ -243,9 +264,12 @@ fun SubscriptionsPanel(
                                     .clip(CARD)
                                     .clickable {
                                         countryPicker = false
-                                        val link = "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/$country.txt"
+                                        // The Iran-ready entry is a pre-built list; countries are per-file.
+                                        val path = if (country.startsWith("🇮🇷")) flag else "Countries/$country.txt"
+                                        val link = "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/$path"
                                         val existing = repository.subscriptions.value.firstOrNull { it.url.equals(link, ignoreCase = true) }
-                                        val sub = existing ?: repository.addSubscription("Free-V2Ray $display", link)
+                                        val label = if (country.startsWith("🇮🇷")) "Iran-ready" else display
+                                        val sub = existing ?: repository.addSubscription("Free-V2Ray $label", link)
                                         scope.launch {
                                             repository.updateSubscription(sub.id)
                                                 .onSuccess {
