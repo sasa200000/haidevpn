@@ -70,9 +70,13 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.carbonvpn.app.domain.model.ConnectionState
+import com.carbonvpn.app.domain.model.NeonStyle
 import com.carbonvpn.app.ui.bento.BentoActiveServer
 import com.carbonvpn.app.ui.components.FlagBadge
 import com.carbonvpn.app.ui.connection.ConnectionUiState
+import com.carbonvpn.app.ui.home.NeonBorder
+import com.carbonvpn.app.ui.home.NeonGlow
+import com.carbonvpn.app.ui.home.SeaWaveGraph
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.min
@@ -108,6 +112,8 @@ fun CarbonHome(
     headerAction: (@Composable () -> Unit)? = null,
     labels: CarbonHomeLabels = CarbonHomeLabels(),
     trouble: (@Composable () -> Unit)? = null,
+    neon: Boolean = true,
+    neonStyle: NeonStyle = NeonStyle.Orbit,
 ) {
     val state = ui.state
     val connected = state == ConnectionState.Connected
@@ -148,7 +154,11 @@ fun CarbonHome(
         BoxWithConstraints((if (short) Modifier.height(320.dp) else Modifier.weight(1f)).fillMaxWidth(), contentAlignment = Alignment.Center) {
             val crest = min(maxWidth.value - 24f, maxHeight.value - 56f).coerceIn(160f, 320f).dp
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.tourTarget(TourTargets.CORE)) { CarbonCrest(crest, accent, state, onToggleConnection) }
+                // haidevpn: neon light-play around the connect crest
+                Box(Modifier.tourTarget(TourTargets.CORE)) {
+                    if (neon) NeonGlow(active = connected, style = neonStyle)
+                    CarbonCrest(crest, accent, state, onToggleConnection)
+                }
                 Spacer(Modifier.height(10.dp))
                 StatePill(
                     when {
@@ -173,11 +183,24 @@ fun CarbonHome(
                 color = if (Bento.colors.dark) Bento.colors.lime else Bento.colors.stage,
                 modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onBrowseConfigs).padding(4.dp))
         }
-        Box(Modifier.tourTarget(TourTargets.CONFIG_CARD)) { ServerCard(active, if (connected) pingMs else null, labels, onBrowseConfigs) }
+        Box(Modifier.tourTarget(TourTargets.CONFIG_CARD)) {
+            // haidevpn: neon light-play around the server/protocol card
+            if (neon) NeonBorder(active = connected, style = neonStyle)
+            ServerCard(active, if (connected) pingMs else null, labels, onBrowseConfigs)
+        }
         Spacer(Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth().tourTarget(TourTargets.TRAFFIC), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-            TrafficCard(labels.downloaded, ui.totalDownload, down = true, Modifier.weight(1.06f))
-            TrafficCard(labels.uploaded, ui.totalUpload, down = false, Modifier.weight(0.94f))
+            TrafficCard(labels.downloaded, ui.totalDownload, down = true, Modifier.weight(1.06f), neon = neon, neonStyle = neonStyle)
+            TrafficCard(labels.uploaded, ui.totalUpload, down = false, Modifier.weight(0.94f), neon = neon, neonStyle = neonStyle)
+        }
+        // haidevpn: live sea-wave graph, colour cycling every second
+        if (neon) {
+            Spacer(Modifier.height(10.dp))
+            SeaWaveGraph(
+                active = connected,
+                style = neonStyle,
+                modifier = Modifier.fillMaxWidth().height(36.dp),
+            )
         }
         Spacer(Modifier.height(12.dp))
     }
@@ -347,12 +370,18 @@ private fun ServerCard(active: BentoActiveServer?, pingMs: Int?, labels: CarbonH
 }
 
 @Composable
-private fun TrafficCard(label: String, bytes: Long, down: Boolean, modifier: Modifier) {
+private fun TrafficCard(label: String, bytes: Long, down: Boolean, modifier: Modifier, neon: Boolean = true, neonStyle: NeonStyle = NeonStyle.Orbit) {
     val container = if (down) CarbonColors.downCard else CarbonColors.upCard
     val content = if (down) CarbonColors.onDownCard else CarbonColors.onUpCard
     val shape = if (down) RoundedCornerShape(30.dp, 30.dp, 30.dp, 10.dp) else RoundedCornerShape(30.dp, 10.dp, 30.dp, 30.dp)
     val (value, unit) = formatBytes(bytes).let { it.substringBefore(' ') to it.substringAfter(' ') }
     Box(modifier.clip(shape).background(container).padding(14.dp)) {
+        // haidevpn: neon light-play around the traffic cards
+        if (neon) {
+            Box(Modifier.matchParentSize().padding(2.dp)) {
+                NeonBorder(active = true, style = neonStyle, cornerRadius = 24.dp, strokeWidth = 1.5.dp)
+            }
+        }
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(24.dp).clip(RoundedCornerShape(8.dp)).background(content.copy(alpha = 0.14f)),

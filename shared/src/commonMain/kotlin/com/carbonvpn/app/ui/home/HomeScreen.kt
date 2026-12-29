@@ -272,6 +272,8 @@ fun HomeScreen(
                     com.carbonvpn.app.domain.model.CarbonHomeStyle.Crest -> com.carbonvpn.app.ui.carbon.CarbonHome(
                         ui = ui, active = bentoActive, pingMs = info.pingMs, contentPadding = contentPadding,
                         onToggleConnection = onToggleConnection, onBrowseConfigs = onBrowseConfigs, labels = carbonLabels,
+                        neon = personalization.neon,
+                        neonStyle = personalization.neonStyle,
                         headerAction = { com.carbonvpn.app.ui.bento.BentoIconButton(Res.drawable.ic_description, stringResource(Res.string.logs_title), openLogs) },
                         trouble = { com.carbonvpn.app.ui.bento.BentoHomeTrouble(ui, info, onToggleConnection, onBrowseConfigs, openLogs) },
                     )
