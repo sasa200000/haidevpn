@@ -1,0 +1,25 @@
+name: debug-cores
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  debug:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: "21" }
+      - name: Run get-cores with tracing
+        run: |
+          bash -x ./tools/get-cores.sh android > /tmp/getcores.log 2>&1 || true
+          echo "===== get-cores exit: $? ====="
+          tail -50 /tmp/getcores.log
+      - name: Show last output
+        run: |
+          ls -la app/libs/ 2>/dev/null || echo "no app/libs"
+          find app/src/main/jniLibs -name '*.so' 2>/dev/null | head -40 || echo "no jniLibs"
