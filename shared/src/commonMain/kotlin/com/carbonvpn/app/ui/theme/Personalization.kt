@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.luminance
 import com.carbonvpn.app.domain.model.AppSettings
 import com.carbonvpn.app.domain.model.CardCornerStyle
 import com.carbonvpn.app.domain.model.ListDensity
+import com.carbonvpn.app.domain.model.NeonStyle
 import com.carbonvpn.app.domain.model.TrafficCardStyle
 import com.carbonvpn.app.domain.model.TrafficTileSize
 

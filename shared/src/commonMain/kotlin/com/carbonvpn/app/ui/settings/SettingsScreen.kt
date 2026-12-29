@@ -1966,7 +1966,6 @@ private fun UiPage(
             )
             SettingsListRow(
                 title = stringResource(Res.string.title_pref_neon_style),
-                summary = null,
                 options = listOf(
                     NeonStyle.Off to stringResource(Res.string.neon_style_off),
                     NeonStyle.Orbit to stringResource(Res.string.neon_style_orbit),
