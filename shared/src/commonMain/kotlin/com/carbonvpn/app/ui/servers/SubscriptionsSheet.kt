@@ -108,6 +108,7 @@ fun SubscriptionsPanel(
     var deleteTarget by remember { mutableStateOf<Subscription?>(null) }
     var qrTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
     var busyId by remember { mutableStateOf<String?>(null) }
+    var countryPicker by remember { mutableStateOf(false) }
 
     fun update(ids: List<String>) {
         problem = null
@@ -167,6 +168,8 @@ fun SubscriptionsPanel(
             }
         }
         problem?.let { Text(it, style = look.body.copy(fontSize = 13.5.sp, lineHeight = 19.sp), color = look.bad, modifier = Modifier.padding(horizontal = 6.dp)) }
+        // haidevpn: one-tap country subscription from the Free-v2ray-Configs repo.
+        Pill(stringResource(Res.string.subs_country), look, strong = false, icon = GlassIcons.Pin) { countryPicker = true }
         Pill(stringResource(Res.string.subs_more), look, strong = false, open = more) { more = !more }
         if (more) Column(Modifier.fillMaxWidth().clip(CARD).background(look.fill).border(1.dp, look.line, CARD).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Field(name, stringResource(Res.string.subs_name), look, Modifier.fillMaxWidth()) { name = it }
@@ -194,6 +197,77 @@ fun SubscriptionsPanel(
             )
         }
         NewGroup(look) { repository.addGroup(it) }
+    }
+
+    // haidevpn: countries mirrored from github.com/0xRadikal/Free-v2ray-Configs/tree/main/Countries
+    val countries = listOf(
+        "Albania" to "🇦🇱", "Argentina" to "🇦🇷", "Armenia" to "🇦🇲", "Australia" to "🇦🇺",
+        "Austria" to "🇦🇹", "Bahrain" to "🇧🇭", "Belarus" to "🇧🇾", "Belgium" to "🇧🇪",
+        "Brazil" to "🇧🇷", "Bulgaria" to "🇧🇬", "Cambodia" to "🇰🇭", "Canada" to "🇨🇦",
+        "China" to "🇨🇳", "Colombia" to "🇨🇴", "Croatia" to "🇭🇷", "Czechia" to "🇨🇿",
+        "Denmark" to "🇩🇰", "Egypt" to "🇪🇬", "Estonia" to "🇪🇪", "Finland" to "🇫🇮",
+        "France" to "🇫🇷", "Germany" to "🇩🇪", "Greece" to "🇬🇷", "Hong_Kong" to "🇭🇰",
+        "Hungary" to "🇭🇺", "Iceland" to "🇮🇸", "India" to "🇮🇳", "Indonesia" to "🇮🇩",
+        "Ireland" to "🇮🇪", "Israel" to "🇮🇱", "Italy" to "🇮🇹", "Japan" to "🇯🇵",
+        "Kazakhstan" to "🇰🇿", "Latvia" to "🇱🇻", "Libya" to "🇱🇾", "Lithuania" to "🇱🇹",
+        "Luxembourg" to "🇱🇺", "Malaysia" to "🇲🇾", "Mexico" to "🇲🇽", "Moldova" to "🇲🇩",
+        "Montenegro" to "🇲🇪", "Myanmar" to "🇲🇲", "Nepal" to "🇳🇵", "New_Zealand" to "🇳🇿",
+        "Nigeria" to "🇳🇬", "North_Macedonia" to "🇲🇰", "Norway" to "🇳🇴", "Oman" to "🇴🇲",
+        "Peru" to "🇵🇪", "Philippines" to "🇵🇭", "Poland" to "🇵🇱", "Portugal" to "🇵🇹",
+        "Puerto_Rico" to "🇵🇷", "Romania" to "🇷🇴", "Russia" to "🇷🇺", "Serbia" to "🇷🇸",
+        "Singapore" to "🇸🇬", "Slovakia" to "🇸🇰", "Slovenia" to "🇸🇮", "South_Africa" to "🇿🇦",
+        "South_Korea" to "🇰🇷", "Spain" to "🇪🇸", "Sri_Lanka" to "🇱🇰", "Sweden" to "🇸🇪",
+        "Switzerland" to "🇨🇭", "Taiwan" to "🇹🇼", "Tajikistan" to "🇹🇯", "Thailand" to "🇹🇭",
+        "The_Netherlands" to "🇳🇱", "Turkey" to "🇹🇷", "Turkmenistan" to "🇹🇲", "U_S_Virgin_Islands" to "🇻🇮",
+        "Ukraine" to "🇺🇦", "United_Arab_Emirates" to "🇦🇪", "United_Kingdom" to "🇬🇧",
+        "United_States" to "🇺🇸", "Vietnam" to "🇻🇳",
+    )
+
+    countryPicker?.let { show ->
+        if (show) {
+            AlertDialog(
+                onDismissRequest = { countryPicker = false },
+                title = { Text(stringResource(Res.string.subs_country_title)) },
+                text = {
+                    Column(
+                        Modifier.heightIn(max = 480.dp).appVerticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        countries.forEach { (country, flag) ->
+                            val display = country.replace('_', ' ')
+                            Text(
+                                "$flag  $display",
+                                style = MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(CARD)
+                                    .clickable {
+                                        countryPicker = false
+                                        val link = "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/$country.txt"
+                                        val existing = repository.subscriptions.value.firstOrNull { it.url.equals(link, ignoreCase = true) }
+                                        val sub = existing ?: repository.addSubscription("Free-V2Ray $display", link)
+                                        scope.launch {
+                                            repository.updateSubscription(sub.id)
+                                                .onSuccess {
+                                                    platform.toast(getString(Res.string.servers_imported, it))
+                                                    onImported()
+                                                }
+                                                .onFailure { problem = getString(Res.string.subs_saved_unreachable, sub.name) }
+                                        }
+                                    }
+                                    .padding(vertical = 10.dp, horizontal = 12.dp),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                },
+                confirmButton = {},
+                dismissButton = {
+                    TextButton(onClick = { countryPicker = false }) { Text(stringResource(Res.string.action_close)) }
+                },
+            )
+        }
     }
 
     qrTarget?.let { (qrTitle, qrText) ->

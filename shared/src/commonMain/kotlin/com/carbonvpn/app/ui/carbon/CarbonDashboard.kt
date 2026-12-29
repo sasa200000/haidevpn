@@ -61,6 +61,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.carbonvpn.app.domain.model.ConnectionState
+import com.carbonvpn.app.domain.model.NeonStyle
+import com.carbonvpn.app.ui.home.NeonBorder
 import com.carbonvpn.app.ui.bento.Bento
 import com.carbonvpn.app.ui.bento.BentoActiveServer
 import com.carbonvpn.app.ui.bento.BentoFlag
@@ -101,6 +103,8 @@ internal fun CarbonDashboard(
     labels: CarbonHomeLabels = CarbonHomeLabels(),
     more: CarbonDashboardLabels = CarbonDashboardLabels(),
     extra: com.carbonvpn.app.ui.bento.HomeMore? = null,
+    neon: Boolean = true,
+    neonStyle: NeonStyle = NeonStyle.Orbit,
 ) {
     val c = Bento.colors
     val state = ui.state
@@ -121,32 +125,36 @@ internal fun CarbonDashboard(
         // The hero card: as tall as a phone allows, never shorter than its content.
         BoxWithConstraints(Modifier.fillMaxWidth().tourTarget(TourTargets.CORE)) {
             val door = (maxWidth * 0.5f).coerceIn(120.dp, 200.dp)
-            Column(
-                Modifier.fillMaxWidth().heightIn(min = door + 150.dp)
-                    .clip(RoundedCornerShape(44.dp)).background(card)
-                    .padding(vertical = 26.dp, horizontal = 18.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                ConnectDoor(state, ui.elapsedSeconds, door, onToggleConnection)
-                Spacer(Modifier.height(18.dp))
-                Text(
-                    when (state) {
-                        ConnectionState.Connected -> labels.connected
-                        ConnectionState.Connecting, ConnectionState.Reconnecting -> labels.connecting
-                        ConnectionState.Disconnecting -> labels.disconnecting
-                        ConnectionState.Error -> labels.error
-                        else -> labels.disconnected
-                    },
-                    fontSize = 30.sp, fontWeight = FontWeight.Bold, color = ink, textAlign = TextAlign.Center, maxLines = 1,
-                )
-                Spacer(Modifier.height(6.dp))
-                val hint = when {
-                    live -> pingMs?.takeIf { it > 0 }?.let { ltrIsolate("%d ms".format(it)) }
-                    busy -> more.tapToCancel
-                    else -> more.tapToConnect
+            Box(Modifier.fillMaxWidth()) {
+                // haidevpn: neon light-play around the hero card
+                if (neon) NeonBorder(active = live, style = neonStyle, cornerRadius = 44.dp, strokeWidth = 2.dp)
+                Column(
+                    Modifier.fillMaxWidth().heightIn(min = door + 150.dp)
+                        .clip(RoundedCornerShape(44.dp)).background(card)
+                        .padding(vertical = 26.dp, horizontal = 18.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    ConnectDoor(state, ui.elapsedSeconds, door, onToggleConnection)
+                    Spacer(Modifier.height(18.dp))
+                    Text(
+                        when (state) {
+                            ConnectionState.Connected -> labels.connected
+                            ConnectionState.Connecting, ConnectionState.Reconnecting -> labels.connecting
+                            ConnectionState.Disconnecting -> labels.disconnecting
+                            ConnectionState.Error -> labels.error
+                            else -> labels.disconnected
+                        },
+                        fontSize = 30.sp, fontWeight = FontWeight.Bold, color = ink, textAlign = TextAlign.Center, maxLines = 1,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    val hint = when {
+                        live -> pingMs?.takeIf { it > 0 }?.let { ltrIsolate("%d ms".format(it)) }
+                        busy -> more.tapToCancel
+                        else -> more.tapToConnect
+                    }
+                    if (hint != null) Text(hint, fontSize = 15.sp, color = sub, textAlign = TextAlign.Center)
                 }
-                if (hint != null) Text(hint, fontSize = 15.sp, color = sub, textAlign = TextAlign.Center)
             }
         }
         Spacer(Modifier.height(4.dp))

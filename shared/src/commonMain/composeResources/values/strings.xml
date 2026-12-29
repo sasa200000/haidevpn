@@ -2072,6 +2072,8 @@
     <string name="subs_paste_hint">Subscription link</string>
     <string name="subs_not_link">That is not a link. Copy the subscription link first.</string>
     <string name="subs_more">More options</string>
+    <string name="subs_country">Add by country…</string>
+    <string name="subs_country_title">Choose a country</string>
     <string name="subs_auto">Update by itself</string>
     <string name="subs_empty">None yet. Paste the link your provider gave you.</string>
     <string name="subs_move_up">Move up</string>

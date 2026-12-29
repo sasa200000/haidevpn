@@ -2065,6 +2065,8 @@
     <string name="subs_paste_hint">لینک سابسکریپشن</string>
     <string name="subs_not_link">این لینک نیست. اول لینک سابسکریپشن را کپی کنید.</string>
     <string name="subs_more">گزینه‌های بیشتر</string>
+    <string name="subs_country">افزودن بر اساس کشور…</string>
+    <string name="subs_country_title">یک کشور انتخاب کنید</string>
     <string name="subs_auto">خودش آپدیت شود</string>
     <string name="subs_empty">هنوز ندارید. لینکی را که از فروشنده گرفته‌اید بچسبانید.</string>
     <string name="subs_move_up">بردن به بالا</string>

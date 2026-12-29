@@ -285,16 +285,22 @@ fun HomeScreen(
                         onPickServer = onPickServer, onOpenSpeedTest = onOpenSpeedTest, onOpenMap = onOpenMap,
                         onRefreshInfo = { homeVm.refresh(force = true) }, onSecretUnlocked = onSecretUnlocked, onShowLogs = openLogs,
                         onBurst = { burst++; haptics.performHapticFeedback(HapticFeedbackType.LongPress) }, onStatusTap = {},
+                        neon = personalization.neon,
+                        neonStyle = personalization.neonStyle,
                     )
                     com.carbonvpn.app.domain.model.CarbonHomeStyle.Pixel -> com.carbonvpn.app.ui.carbon.CarbonDashboard(
                         ui = ui, active = bentoActive, pingMs = info.pingMs, contentPadding = contentPadding,
                         onToggleConnection = onToggleConnection, onBrowseConfigs = onBrowseConfigs,
                         labels = carbonLabels, more = carbonMore, extra = extra,
+                        neon = personalization.neon,
+                        neonStyle = personalization.neonStyle,
                     )
                     else -> com.carbonvpn.app.ui.carbon.CarbonStyledHome(
                         style = style, ui = ui, active = bentoActive, pingMs = info.pingMs, contentPadding = contentPadding,
                         onToggleConnection = onToggleConnection, onBrowseConfigs = onBrowseConfigs,
                         labels = carbonLabels, more = carbonMore, extra = extra,
+                        neon = personalization.neon,
+                        neonStyle = personalization.neonStyle,
                     )
                 }
             } else if (design.noirLayout) {

@@ -71,6 +71,8 @@ import androidx.compose.ui.unit.sp
 import com.carbonvpn.app.core.ConnectionFault
 import com.carbonvpn.app.data.net.NetworkInfo
 import com.carbonvpn.app.domain.model.ConnectionState
+import com.carbonvpn.app.domain.model.NeonStyle
+import com.carbonvpn.app.ui.home.NeonGlow
 import com.carbonvpn.app.shared.resources.Res
 import com.carbonvpn.app.shared.resources.action_retry
 import com.carbonvpn.app.shared.resources.app_name
@@ -159,6 +161,8 @@ internal fun BentoHome(
     onShowLogs: () -> Unit,
     onBurst: () -> Unit,
     onStatusTap: () -> Unit,
+    neon: Boolean = true,
+    neonStyle: NeonStyle = NeonStyle.Orbit,
     modifier: Modifier = Modifier,
 ) {
     val c = Bento.colors
@@ -254,18 +258,23 @@ internal fun BentoHome(
                     Spacer(Modifier.height(8.dp))
                 }
             }
-            BentoConnectControl(
-                state = ui.state,
-                onToggle = onToggleConnection,
-                animate = animate,
-                elapsedSeconds = ui.elapsedSeconds,
-                serverName = active?.name,
+            Box(
                 modifier = Modifier
                     .widthIn(max = 640.dp)
                     .align(Alignment.CenterHorizontally)
-                    .padding(start = BentoMetrics.gutter, end = BentoMetrics.gutter, top = 6.dp, bottom = 14.dp)
-                    .tourTarget(TourTargets.CORE),
-            )
+                    .padding(start = BentoMetrics.gutter, end = BentoMetrics.gutter, top = 6.dp, bottom = 14.dp),
+            ) {
+                // haidevpn: neon light-play around the connect control
+                if (neon) NeonGlow(active = live, style = neonStyle)
+                BentoConnectControl(
+                    state = ui.state,
+                    onToggle = onToggleConnection,
+                    animate = animate,
+                    elapsedSeconds = ui.elapsedSeconds,
+                    serverName = active?.name,
+                    modifier = Modifier.tourTarget(TourTargets.CORE),
+                )
+            }
         }
     }
 }
