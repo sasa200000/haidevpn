@@ -125,6 +125,7 @@ import com.carbonvpn.app.data.net.NetworkInfo
 import com.carbonvpn.app.data.net.NetworkInfoRepository
 import com.carbonvpn.app.domain.model.ConnectButtonStyle
 import com.carbonvpn.app.domain.model.ConnectionState
+import com.carbonvpn.app.domain.model.NeonStyle
 import com.carbonvpn.app.domain.model.AppDesign
 import com.carbonvpn.app.ui.onboarding.TourTargets
 import com.carbonvpn.app.ui.onboarding.tourTarget
@@ -484,6 +485,8 @@ fun HomeScreen(
                         elapsed = ui.elapsedSeconds,
                         sessionId = ui.sessionId,
                         size = stageHero,
+                        neon = personalization.neon,
+                        neonStyle = personalization.neonStyle,
                         onLongPress = {
                             burst++
                             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -623,14 +626,16 @@ fun HomeScreen(
                         customColor = personalization.connectColor,
                         customActiveColor = personalization.connectedColor,
                         compact = compact,
-                        neonAllowed = personalization.neonLightPlay,
+                        neonAllowed = personalization.neon,
+                        neonStyle = personalization.neonStyle,
                     )
                 }
                 Spacer(Modifier.height(12.dp))
                 // haidevpn: live sea-wave graph, colour cycling every second
-                if (personalization.neonLightPlay) {
+                if (personalization.neon) {
                     SeaWaveGraph(
                         active = ui.state.isActive,
+                        style = personalization.neonStyle,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(44.dp)
@@ -765,6 +770,8 @@ private fun Hero(
     elapsed: Int,
     sessionId: Int,
     size: Dp,
+    neon: Boolean = true,
+    neonStyle: NeonStyle = NeonStyle.Orbit,
     onLongPress: () -> Unit,
 
     onTap: (() -> Unit)? = null,
@@ -802,7 +809,7 @@ private fun Hero(
     )
 
     Box(Modifier.size(size * 1.14f), contentAlignment = Alignment.Center) {
-        NeonGlow(active = state.isActive)
+        if (neon) NeonGlow(active = state.isActive, style = neonStyle)
     MorphingBlob(
         progress = morph,
         brush = brush,
@@ -1137,7 +1144,8 @@ private fun CardsTrafficPanel(
     ) {
         TrafficTile(
             size = personalization.trafficTileSize,
-            neonAllowed = personalization.neonLightPlay,
+            neonAllowed = personalization.neon,
+            neonStyle = personalization.neonStyle,
             icon = Res.drawable.ic_download,
             badge = MaterialShapes.Cookie7Sided,
             label = stringResource(Res.string.home_download),
@@ -1152,7 +1160,8 @@ private fun CardsTrafficPanel(
         )
         TrafficTile(
             size = personalization.trafficTileSize,
-            neonAllowed = personalization.neonLightPlay,
+            neonAllowed = personalization.neon,
+            neonStyle = personalization.neonStyle,
             icon = Res.drawable.ic_upload,
             badge = MaterialShapes.Cookie4Sided,
             label = stringResource(Res.string.home_upload),
@@ -1172,6 +1181,7 @@ private fun TrafficTile(
     icon: DrawableResource,
     badge: RoundedPolygon,
     neonAllowed: Boolean = true,
+    neonStyle: NeonStyle = NeonStyle.Orbit,
     label: String,
     bytesPerSecond: Long,
     total: Long,
@@ -1209,7 +1219,7 @@ private fun TrafficTile(
 
     Box(modifier) {
         // haidevpn: neon light-play around download/upload tiles
-        if (neonAllowed) NeonBorder(active = flowing)
+        if (neonAllowed) NeonBorder(active = flowing, style = neonStyle)
         Surface(
             color = container,
             shape = MaterialTheme.shapes.large,
@@ -1667,7 +1677,7 @@ private fun ActiveConfigCard(
     )
     Box(modifier.fillMaxWidth().scale(scale)) {
         // haidevpn: neon light-play around the active server/protocol card
-        if (personalization.neonLightPlay) NeonBorder(active = name != null)
+        if (personalization.neon) NeonBorder(active = name != null, style = personalization.neonStyle)
         Surface(
             onClick = onClick,
             interactionSource = interaction,

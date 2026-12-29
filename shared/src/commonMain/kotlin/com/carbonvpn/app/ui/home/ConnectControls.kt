@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.carbonvpn.app.domain.model.ConnectionState
 import com.carbonvpn.app.domain.model.ConnectButtonStyle
+import com.carbonvpn.app.domain.model.NeonStyle
 import com.carbonvpn.app.shared.resources.Res
 import com.carbonvpn.app.shared.resources.action_cancel
 import com.carbonvpn.app.shared.resources.action_connect
@@ -63,9 +64,10 @@ fun AltConnectControl(
     compact: Boolean = false,
     modifier: Modifier = Modifier,
     neonAllowed: Boolean = true,
+    neonStyle: NeonStyle = NeonStyle.Orbit,
 ) {
     when (style) {
-        ConnectButtonStyle.Ring -> RingConnect(state, onToggle, customColor, customActiveColor, compact, modifier, neonAllowed)
+        ConnectButtonStyle.Ring -> RingConnect(state, onToggle, customColor, customActiveColor, compact, modifier, neonAllowed, neonStyle)
         ConnectButtonStyle.Bar -> BarConnect(state, onToggle, customColor, customActiveColor, compact, modifier)
         ConnectButtonStyle.Icon -> IconConnect(state, onToggle, customColor, customActiveColor, compact, modifier)
         ConnectButtonStyle.Switch -> SwitchConnect(state, onToggle, customColor, customActiveColor, compact, modifier)
@@ -121,6 +123,7 @@ private fun RingConnect(
     compact: Boolean,
     modifier: Modifier,
     neonAllowed: Boolean = true,
+    neonStyle: NeonStyle = NeonStyle.Orbit,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -131,7 +134,7 @@ private fun RingConnect(
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Box {
             // haidevpn: neon light-play around the connect ring
-            if (neonAllowed) NeonGlow(active = state.isActive)
+            if (neonAllowed) NeonGlow(active = state.isActive, style = neonStyle)
         Surface(
             onClick = onToggle,
             enabled = state.acceptsTap,

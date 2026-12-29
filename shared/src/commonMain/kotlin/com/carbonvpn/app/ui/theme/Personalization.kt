@@ -73,7 +73,9 @@ data class Personalization(
     val trafficTileSize: TrafficTileSize = TrafficTileSize.Normal,
     val trafficCardStyle: TrafficCardStyle = TrafficCardStyle.Cards,
     val neonLightPlay: Boolean = true,
+    val neonStyle: NeonStyle = NeonStyle.Orbit,
 ) {
+    val neon: Boolean get() = neonLightPlay && neonStyle != NeonStyle.Off
     companion object {
         val Default = Personalization()
     }
@@ -101,6 +103,7 @@ fun AppSettings.toPersonalization(): Personalization = Personalization(
     trafficTileSize = trafficTileSize,
     trafficCardStyle = trafficCardStyle,
     neonLightPlay = neonLightPlay,
+    neonStyle = neonStyle,
 )
 
 fun AppSettings.resetPersonalization(): AppSettings = copy(

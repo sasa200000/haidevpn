@@ -474,6 +474,13 @@
     <string name="title_pref_traffic_tile_size">Tile size</string>
     <string name="title_pref_neon_light">Neon light-play</string>
     <string name="summary_pref_neon_light">Rainbow glow around connect, download/upload and protocol; off to disable</string>
+    <string name="title_pref_neon_style">Light-play shape</string>
+    <string name="summary_pref_neon_style">Which glow pattern runs around the connect button, traffic and protocol</string>
+    <string name="neon_style_off">Off</string>
+    <string name="neon_style_orbit">Orbit</string>
+    <string name="neon_style_rainbow">Rainbow</string>
+    <string name="neon_style_wave">Wave</string>
+    <string name="neon_style_pulse">Pulse</string>
     <string name="title_pref_traffic_card_style">Traffic card style</string>
     <string name="card_style_cards">Two cards</string>
     <string name="card_style_duo">One split card</string>

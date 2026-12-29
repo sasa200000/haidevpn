@@ -143,6 +143,15 @@ enum class ConnectButtonStyle {
     Switch,
 }
 
+/** haidevpn: light-play shape around connect/traffic/protocol. Off disables all of it. */
+enum class NeonStyle {
+    Off,
+    Orbit,
+    Rainbow,
+    Wave,
+    Pulse,
+}
+
 enum class ListDensity(val cardVerticalDp: Int, val gapDp: Int) {
     Comfortable(12, 10),
     Compact(6, 6),
@@ -336,6 +345,7 @@ data class AppSettings(
     val uiScale: Float = UiScale.DEFAULT,
     val trafficCardStyle: TrafficCardStyle = TrafficCardStyle.Cards,
     val neonLightPlay: Boolean = true,
+    val neonStyle: NeonStyle = NeonStyle.Orbit,
     val doubleColumnDisplay: Boolean = false,
     val groupAllDisplay: Boolean = true,
     val reduceMotion: Boolean = false,

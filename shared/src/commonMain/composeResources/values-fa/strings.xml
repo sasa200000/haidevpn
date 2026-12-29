@@ -470,6 +470,13 @@
     <string name="title_pref_traffic_tile_size">اندازهٔ کارت‌ها</string>
     <string name="title_pref_neon_light">رقص نور نئون</string>
     <string name="summary_pref_neon_light">نور رنگ‌ارنگ دور دکمهٔ اتصال، دانلود/آپلود و پروتکل؛ خاموش برای غیرفعال‌سازی</string>
+    <string name="title_pref_neon_style">شکل رقص نور</string>
+    <string name="summary_pref_neon_style">کدام الگوی نور دور دکمهٔ اتصال، ترافیک و پروتکل بچرخد</string>
+    <string name="neon_style_off">خاموش</string>
+    <string name="neon_style_orbit">مداری</string>
+    <string name="neon_style_rainbow">رنگین‌کمان</string>
+    <string name="neon_style_wave">موج</string>
+    <string name="neon_style_pulse">تپنده</string>
     <string name="title_pref_traffic_card_style">سبک کارت‌های ترافیک</string>
     <string name="card_style_cards">دو کارت</string>
     <string name="card_style_duo">یک کارت دوقسمتی</string>

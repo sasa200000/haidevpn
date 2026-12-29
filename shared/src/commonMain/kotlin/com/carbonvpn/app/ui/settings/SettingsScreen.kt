@@ -66,6 +66,7 @@ import com.carbonvpn.app.domain.model.ColorContrast
 import com.carbonvpn.app.domain.model.AppDesign
 import com.carbonvpn.app.domain.model.TrafficCardStyle
 import com.carbonvpn.app.domain.model.TrafficTileSize
+import com.carbonvpn.app.domain.model.NeonStyle
 import com.carbonvpn.app.domain.model.UiFontScale
 import com.carbonvpn.app.domain.model.VpnBypassLan
 import com.carbonvpn.app.domain.model.VpnInterfaceAddress
@@ -1962,6 +1963,20 @@ private fun UiPage(
                 summary = stringResource(Res.string.summary_pref_neon_light),
                 checked = s.neonLightPlay,
                 onCheckedChange = { v -> onUpdate { it.copy(neonLightPlay = v) } },
+            )
+            SettingsListRow(
+                title = stringResource(Res.string.title_pref_neon_style),
+                summary = null,
+                options = listOf(
+                    NeonStyle.Off to stringResource(Res.string.neon_style_off),
+                    NeonStyle.Orbit to stringResource(Res.string.neon_style_orbit),
+                    NeonStyle.Rainbow to stringResource(Res.string.neon_style_rainbow),
+                    NeonStyle.Wave to stringResource(Res.string.neon_style_wave),
+                    NeonStyle.Pulse to stringResource(Res.string.neon_style_pulse),
+                ),
+                selected = s.neonStyle,
+                enabled = s.neonLightPlay,
+                onSelected = { v -> onUpdate { it.copy(neonStyle = v) } },
             )
         }
     }
