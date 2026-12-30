@@ -280,47 +280,51 @@ fun SubscriptionsPanel(
                 text = {
                     Column(
                         Modifier.heightIn(max = 480.dp).appVerticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        countries.forEach { (country, flag) ->
-                            val display = country.replace('_', ' ')
-                            // Flag first, then the country name. The Iran-ready entry already
-                            // carries its flag in its label; the per-country entries get theirs
-                            // from the ISO code, falling back to the file path.
-                            val emoji = ProfileCountry.flagEmoji(countryCodes[country] ?: countryCodes[display] ?: "")
-                                ?: if (country.startsWith("🇮🇷")) "🇮🇷" else null
-                            val rowLabel = when {
-                                emoji != null && country.startsWith("🇮🇷") -> "$emoji Iran-ready (verified)"
-                                emoji != null -> "$emoji  $display"
-                                else -> "$flag  $display"
+                        // haidevpn: the picker is a grid of flags, no country names.
+                        // The Iran-ready entry comes first and keeps its verified sparkle.
+                        androidx.compose.foundation.layout.FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            countries.forEach { (country, flag) ->
+                                val display = country.replace('_', ' ')
+                                // Flag for this entry: Iran-ready keeps 🇮🇷, every country its ISO flag.
+                                val emoji = if (country.startsWith("🇮🇷")) "🇮🇷"
+                                    else ProfileCountry.flagEmoji(countryCodes[country] ?: countryCodes[display] ?: country) ?: "🏳️"
+                                androidx.compose.foundation.layout.Box(
+                                    Modifier
+                                        .size(52.dp)
+                                        .clip(CARD)
+                                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
+                                        .clickable {
+                                            countryPicker = false
+                                            // The Iran-ready entry is a pre-built list; countries are per-file.
+                                            val path = if (country.startsWith("🇮🇷")) flag else "Countries/$country.txt"
+                                            val link = "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/$path"
+                                            val existing = repository.subscriptions.value.firstOrNull { it.url.equals(link, ignoreCase = true) }
+                                            val label = if (country.startsWith("🇮🇷")) "Iran-ready" else display
+                                            val sub = existing ?: repository.addSubscription("Free-V2Ray $label", link)
+                                            scope.launch {
+                                                repository.updateSubscription(sub.id)
+                                                    .onSuccess {
+                                                        platform.toast(getString(Res.string.servers_imported, it))
+                                                        onImported()
+                                                    }
+                                                    .onFailure { problem = getString(Res.string.subs_saved_unreachable, sub.name) }
+                                            }
+                                        },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Text(
+                                        emoji,
+                                        style = MaterialTheme.typography.headlineSmall,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
                             }
-                            Text(
-                                rowLabel,
-                                style = MaterialTheme.typography.bodyLarge,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(CARD)
-                                    .clickable {
-                                        countryPicker = false
-                                        // The Iran-ready entry is a pre-built list; countries are per-file.
-                                        val path = if (country.startsWith("🇮🇷")) flag else "Countries/$country.txt"
-                                        val link = "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/$path"
-                                        val existing = repository.subscriptions.value.firstOrNull { it.url.equals(link, ignoreCase = true) }
-                                        val label = if (country.startsWith("🇮🇷")) "Iran-ready" else display
-                                        val sub = existing ?: repository.addSubscription("Free-V2Ray $label", link)
-                                        scope.launch {
-                                            repository.updateSubscription(sub.id)
-                                                .onSuccess {
-                                                    platform.toast(getString(Res.string.servers_imported, it))
-                                                    onImported()
-                                                }
-                                                .onFailure { problem = getString(Res.string.subs_saved_unreachable, sub.name) }
-                                        }
-                                    }
-                                    .padding(vertical = 10.dp, horizontal = 12.dp),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
                         }
                     }
                 },
