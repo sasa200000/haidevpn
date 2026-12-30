@@ -15,6 +15,9 @@ permissions:
 
 jobs:
   verify:
+    # haidevpn: engine bundles and other non-version releases are not app
+    # releases, so they have no APK signature to check.
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
