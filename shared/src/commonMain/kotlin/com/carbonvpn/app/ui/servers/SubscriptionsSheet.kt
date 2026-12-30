@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.sp
 import com.carbonvpn.app.domain.config.CarbonBuiltIns
 import com.carbonvpn.app.domain.config.Subscription
+import com.carbonvpn.app.domain.config.ProfileCountry
 import com.carbonvpn.app.ui.glass.GlassIcons
 import com.carbonvpn.app.ui.settings.AiLook
 import com.carbonvpn.app.ui.settings.AiSheet
@@ -199,6 +200,33 @@ fun SubscriptionsPanel(
         NewGroup(look) { repository.addGroup(it) }
     }
 
+    // ISO 3166-1 alpha-2 code for each entry below, so its row can open with the
+    // country's flag instead of a bare file-path label. Key is the list entry's
+    // left-hand side (the country/file stem, e.g. "Albania").
+    val countryCodes = mapOf(
+        "Iran-ready (verified)" to "IR",
+        "Albania" to "AL", "Argentina" to "AR", "Armenia" to "AM", "Australia" to "AU",
+        "Austria" to "AT", "Bahrain" to "BH", "Belarus" to "BY", "Belgium" to "BE",
+        "Brazil" to "BR", "Bulgaria" to "BG", "Cambodia" to "KH", "Canada" to "CA",
+        "China" to "CN", "Colombia" to "CO", "Croatia" to "HR", "Czechia" to "CZ",
+        "Denmark" to "DK", "Egypt" to "EG", "Estonia" to "EE", "Finland" to "FI",
+        "France" to "FR", "Germany" to "DE", "Greece" to "GR", "Hong_Kong" to "HK",
+        "Hungary" to "HU", "Iceland" to "IS", "India" to "IN", "Indonesia" to "ID",
+        "Ireland" to "IE", "Israel" to "IL", "Italy" to "IT", "Japan" to "JP",
+        "Kazakhstan" to "KZ", "Latvia" to "LV", "Libya" to "LY", "Lithuania" to "LT",
+        "Luxembourg" to "LU", "Malaysia" to "MY", "Mexico" to "MX", "Moldova" to "MD",
+        "Montenegro" to "ME", "Myanmar" to "MM", "Nepal" to "NP", "New_Zealand" to "NZ",
+        "Nigeria" to "NG", "North_Macedonia" to "MK", "Norway" to "NO", "Oman" to "OM",
+        "Peru" to "PE", "Philippines" to "PH", "Poland" to "PL", "Portugal" to "PT",
+        "Puerto_Rico" to "PR", "Romania" to "RO", "Russia" to "RU", "Serbia" to "RS",
+        "Singapore" to "SG", "Slovakia" to "SK", "Slovenia" to "SI", "South_Africa" to "ZA",
+        "South_Korea" to "KR", "Spain" to "ES", "Sri_Lanka" to "LK", "Sweden" to "SE",
+        "Switzerland" to "CH", "Taiwan" to "TW", "Tajikistan" to "TJ", "Thailand" to "TH",
+        "The_Netherlands" to "NL", "Turkey" to "TR", "Turkmenistan" to "TM",
+        "U_S_Virgin_Islands" to "VI", "Ukraine" to "UA", "United_Arab_Emirates" to "AE",
+        "United_Kingdom" to "GB", "United_States" to "US", "Vietnam" to "VN",
+    )
+
     // haidevpn: countries mirrored from github.com/0xRadikal/Free-v2ray-Configs/tree/main/Countries
     val countries = listOf(
         // Verified from inside Iran — the only ones proven to answer on Iranian lines.
@@ -256,8 +284,18 @@ fun SubscriptionsPanel(
                     ) {
                         countries.forEach { (country, flag) ->
                             val display = country.replace('_', ' ')
+                            // Flag first, then the country name. The Iran-ready entry already
+                            // carries its flag in its label; the per-country entries get theirs
+                            // from the ISO code, falling back to the file path.
+                            val emoji = ProfileCountry.flagEmoji(countryCodes[country] ?: countryCodes[display] ?: "")
+                                ?: if (country.startsWith("🇮🇷")) "🇮🇷" else null
+                            val rowLabel = when {
+                                emoji != null && country.startsWith("🇮🇷") -> "$emoji Iran-ready (verified)"
+                                emoji != null -> "$emoji  $display"
+                                else -> "$flag  $display"
+                            }
                             Text(
-                                "$flag  $display",
+                                rowLabel,
                                 style = MaterialTheme.typography.bodyLarge,
                                 modifier = Modifier
                                     .fillMaxWidth()

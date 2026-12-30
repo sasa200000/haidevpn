@@ -19,4 +19,11 @@ object ProfileCountry {
         }
         return null
     }
+
+    /** Flag emoji for a 2-letter ISO code, e.g. "DE" -> 🇩🇪. Null when not a valid code. */
+    fun flagEmoji(code: String): String? {
+        val c = code.trim().uppercase()
+        if (c.length != 2 || !c.all { it in 'A'..'Z' }) return null
+        return c.map { String(Character.toChars(FIRST_INDICATOR + (it - 'A'))) }.joinToString("")
+    }
 }
